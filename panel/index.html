@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>小飞车面板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>小飞车面板</h1>
+    <p>MakeCode 继续写程序。这里看轮子、超声波和传感器。车默认架空，轮子转，车不往前跑。</p>
+  </header>
+
+  <section class="card">
+    <h2>放进程序</h2>
+    <div class="row">
+      <button type="button" data-hex="../程序/microbit-驱动电机.hex" id="btn-motor">驱动电机</button>
+      <button type="button" data-hex="../程序/microbit-摇杆开车.hex" id="btn-joy">摇杆开车</button>
+      <button type="button" data-hex="../程序/小飞车避障.hex" id="btn-avoid">超声波避障</button>
+    </div>
+    <div class="row">
+      <label class="file">把下载的 hex 拖进来或点这里选
+        <input id="hex-file" type="file" accept=".hex,text/plain">
+      </label>
+    </div>
+    <p id="program-name" class="status">还没有放进程序。先点上面三个里的一个。</p>
+    <p id="warn" class="warn" hidden></p>
+  </section>
+
+  <section class="stage card">
+    <div class="ultra">
+      <div id="book" class="book" title="拖动这本竖着的书">书</div>
+      <div id="hand" class="hand" title="拖动这只手">手</div>
+      <div class="beam" id="beam"></div>
+      <div class="cm" id="ultra-cm" data-ultra-cm="40">40 cm</div>
+    </div>
+    <div class="car-wrap">
+      <div class="wheel left" id="wheel-m1">
+        <span class="mark"></span>
+      </div>
+      <div class="car">
+        <div class="nose">车头</div>
+        <div class="eyes">
+          <span></span><span></span>
+        </div>
+        <div class="led" id="led" aria-label="点阵"></div>
+        <div class="rgb" id="rgb"></div>
+        <div class="btns">
+          <button type="button" id="btn-a">A</button>
+          <button type="button" id="btn-b">B</button>
+        </div>
+        <p class="jack">架空</p>
+      </div>
+      <div class="wheel right" id="wheel-m3">
+        <span class="mark"></span>
+      </div>
+    </div>
+    <div class="speeds">
+      <div>左轮 M1 <strong id="speed-m1" data-m1="0">0</strong> <span id="dir-m1">停</span></div>
+      <div>右轮 M3 <strong id="speed-m3" data-m3="0">0</strong> <span id="dir-m3">停</span></div>
+    </div>
+  </section>
+
+  <section class="card sensors">
+    <h2>传感器</h2>
+    <label>光敏 P0P3 <strong id="light-val" data-light="900">900</strong>
+      <input id="light" type="range" min="0" max="1023" value="900">
+    </label>
+    <label>电位器 P4P6 <strong id="pot-val" data-pot="0">0</strong>
+      <input id="pot" type="range" min="0" max="1023" value="0">
+    </label>
+    <div class="joy">
+      <span>摇杆 P1P2 <strong id="joy-val" data-joy="松开">松开</strong></span>
+      <div class="pad">
+        <button type="button" data-joy="Up">上</button>
+        <button type="button" data-joy="Left">左</button>
+        <button type="button" data-joy="Nostate">松开</button>
+        <button type="button" data-joy="Right">右</button>
+        <button type="button" data-joy="Down">下</button>
+      </div>
+    </div>
+    <label class="toggle"><input id="ir" type="checkbox"> 红外 P5P11 挡住 <strong id="ir-val" data-ir="没挡住">没挡住</strong></label>
+    <div class="row">
+      <span>颜色 I2C R <strong id="cr" data-r="20">20</strong> G <strong id="cg" data-g="20">20</strong> B <strong id="cb" data-b="20">20</strong></span>
+      <button type="button" data-color="red">红卡</button>
+      <button type="button" data-color="green">绿卡</button>
+      <button type="button" data-color="none">拿开</button>
+    </div>
+    <div class="gray">
+      <span>灰度 0=黑 1=白</span>
+      <div id="gray-bits" class="bits"></div>
+      <label>黑胶带位置
+        <input id="tape" type="range" min="-2" max="2" value="0" step="1">
+      </label>
+    </div>
+  </section>
+
+  <script src="lzma_worker.js"></script>
+  <script src="hex-source.js"></script>
+  <script src="runtime.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
