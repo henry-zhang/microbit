@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>17 铁甲圣手 · 搬运达人 · 翻斗车</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>17 铁甲圣手 · 搬运达人 · 翻斗车</h1>
+  <p>这套是亚博智能 Superkit 积木套件，一共 16 种造型，用同一盒积木换着拼。小飞车能从起点开到终点，再打开这一页。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=铁甲圣手.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <p>套装课程在 <a href="https://www.yahboom.com/study/buildingbit-super-kit" target="_blank" rel="noopener">亚博智能 Superkit 积木套件</a>。我们用里面的图形化课，不用 Python。</p>
+  <div class="box note"><strong>下一辆车多出来的是舵机</strong>轮子还是左边一个电机、右边一个电机。多出来的是一颗积木舵机，用来动夹子、铲子或车斗。</div>
+
+  <h2>1. 先确认小飞车已经开走</h2>
+  <label class="check"><input type="checkbox" data-key="nextcar-done"><span><b>小飞车三关做过了</b><small>直走、倒车、绕开一本书。点阵是笑脸时，方向键能开车。</small></span></label>
+  <div class="gate">
+    <strong>检查点：小飞车还能从起点开到终点吗</strong>
+    <p class="go">看见了：去选下一辆。一次只拼一辆，拼之前把小飞车拆开，零件放回格子。</p>
+    <p class="back">没看见：回到 <a href="../03-遥控开走.html">03 遥控开走</a>。先不要拆车。</p>
+  </div>
+
+  <h2>2. 三辆车，按这个顺序</h2>
+  <p>顺序和套装目录一样：先铁甲圣手，再搬运达人，再翻斗车。每辆都照自己的组装图从第一页拼到最后一页。下面三张是各自的最后一页，用来认出拼完的样子。</p>
+  <div class="table-scroll">
+<table>
+    <tr><th>顺序</th><th>车</th><th>多出来的动作</th><th>钢琴键</th></tr>
+    <tr><td>1</td><td>铁甲圣手</td><td>前面的夹子松开、夹紧</td><td>1 松开，2 夹紧</td></tr>
+    <tr><td>2</td><td>搬运达人</td><td>前面的铲子放平、卸货、举起</td><td>1 放平，2 卸货，3 举起</td></tr>
+    <tr><td>3</td><td>翻斗车</td><td>车斗举起、下降、卸货、装载</td><td>1 举起，2 下降，3 卸货，4 装载</td></tr>
+  </table>
+</div>
+  <figure class="example">
+    <img src="../范例/铁甲圣手-组装末页.jpg" alt="铁甲圣手组装图最后一页，车前有一对夹子">
+    <figcaption>铁甲圣手的最后一页。前面是夹子。从这本组装图的第一页拼起。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/搬运达人-组装末页.jpg" alt="搬运达人组装图最后一页，车前有铲子">
+    <figcaption>搬运达人的最后一页。前面是铲子。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/翻斗车-组装末页.jpg" alt="翻斗车组装图最后一页，车上有一个能抬起的车斗">
+    <figcaption>翻斗车的最后一页。上面那个能抬起来的是车斗。</figcaption>
+  </figure>
+
+  <h2>3. 三辆车的线都这样插</h2>
+  <p>看扩展板上印的字。开关先关掉。</p>
+  <ol class="steps">
+    <li>左边电机插 M1，右边电机插 M3。黑线靠近电池。</li>
+    <li>积木舵机插 S1。橙色线对着 S1 上黄色的那一根针。</li>
+    <li>M2 和 M4 空着。这套车不用四个电机。</li>
+  </ol>
+  <div class="box warn"><strong>第一次装舵机齿轮</strong>先把舵机上的齿轮拆下来，再下载这一辆的程序。打开开关，等舵机自己转到起始位置，然后关掉开关。铁甲圣手把夹子张到最宽；搬运达人把铲子放得和地面一样平；翻斗车把车斗放得和地面一样平。摆好再装回齿轮。以前这辆车已经对过齿轮，就不用再拆。</div>
+  <div class="gate">
+    <strong>检查点：齿轮装回去之前，角度对不对</strong>
+    <p class="go">看见了：夹子最宽，或铲子、车斗和地面一样平。装回齿轮，再去下载程序。</p>
+    <p class="back">没看见：齿轮还套在舵机上就打开了开关。关掉开关，拆下齿轮，从「第一次装舵机齿轮」再做一遍。</p>
+  </div>
+
+  <h2>4. 装上这一辆的程序</h2>
+  <p>方向键还是小飞车那一套：前进、后退、左旋、右旋、停止。夹子、铲子、车斗用上面表格里的钢琴键。点阵没连上是 S，连上是笑脸，断开是哭脸。App 里的 RGB Lights 和 Mode 跳过。</p>
+  <div class="box ok">
+    <strong>拖进 MICROBIT 磁盘</strong>
+    <p><a class="hex" href="../程序/铁甲圣手.hex" download>下载 铁甲圣手.hex</a></p>
+    <p><a class="hex" href="../程序/搬运达人.hex" download>下载 搬运达人.hex</a></p>
+    <p><a class="hex" href="../程序/翻斗车.hex" download>下载 翻斗车.hex</a></p>
+    <p>只下载正在拼的那一辆。文件拖进 MICROBIT 磁盘，等灯闪完。拖进已经打开的 MakeCode 也能看到积木：方向键让 M1 和 M3 变成 255 或 -255，钢琴键带动 S1 上的舵机。按 B 两轮停并显示叉，按 A 程序重新开始。配对还看 <a href="../公共/蓝牙配对.html">蓝牙配对和常见问题</a>。</p>
+  </div>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。三辆车都用同一套停下积木。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续听方向键开车。舵机也不要再跟着动。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：钢琴键能带动，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：点阵是笑脸，方向键能开，钢琴键能让这一辆多出来的部分动。按右边的 B，两轮停，点阵是叉。按左边的 A，点阵回到 S，再连上平板还能开。这一辆完成了。</p>
+    <p class="back">没看见：还是 S，打开蓝牙配对。轮子反了，看两根黑线是不是都靠近电池。夹子或车斗不动，看舵机是不是插在 S1，橙色线是不是对着黄针。</p>
+  </div>
+  <div class="links">
+    <a href="../公共/常规准备.html">常规准备</a>
+    <a href="../公共/充电.html">充电</a>
+    <a href="../公共/蓝牙配对.html">蓝牙配对</a>
+    <a class="card ghost" href="../index.html">总目录</a>
+  </div>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=铁甲圣手.hex">铁甲圣手</a>、<a href="../car/lesson.html?hex=搬运达人.hex">搬运达人</a>、<a href="../car/lesson.html?hex=翻斗车.hex">翻斗车</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

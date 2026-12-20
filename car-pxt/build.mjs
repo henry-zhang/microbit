@@ -161,11 +161,12 @@ if missing:
     return { ...item, size, sizeLabel: `${Math.round(size / 1024)} KB` };
   });
   // 「我的项目」 follows the course page: lessons in link order, then each lesson's HEX links in order.
-  const portal = `${src}/../deploy/portal/microbit`;
+  // The course pages sit in ../deploy/portal/microbit here and at the root of the public microbit repo.
+  const portal = [`${src}/../deploy/portal/microbit`, `${src}/..`].find((path) => existsSync(`${path}/index.html`));
   const rank = new Map();
-  const course = existsSync(`${portal}/index.html`) ? readFileSync(`${portal}/index.html`, "utf8") : "";
+  const course = portal ? readFileSync(`${portal}/index.html`, "utf8") : "";
   for (const page of course.matchAll(/<a href="((?:\d\d-|进阶\/)[^"]+\.html)"/g)) {
-    for (const hex of readFileSync(`${portal}/${page[1]}`, "utf8").matchAll(/程序\/([^"&]+\.hex)/g)) {
+    for (const hex of readFileSync(`${portal}/${page[1]}`, "utf8").matchAll(/(?:程序\/|lesson\.html\?hex=)([^"&]+\.hex)/g)) {
       if (!rank.has(hex[1])) rank.set(hex[1], rank.size);
     }
   }
@@ -177,7 +178,7 @@ if missing:
     name: "小飞车 · MakeCode", short_name: "小飞车", start_url: "/microbit/car/lesson.html", display: "browser",
     icons: [{ src: "/microbit/car/static/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   }));
-  if (!existsSync(`${src}/gh`)) throw Error("缺少扩展快照 gh/，先运行 node record-gh.mjs");
+  if (!existsSync(`${src}/gh`)) throw Error("缺少扩展快照 gh/，先运行 node sync-gh.mjs");
   cpSync(`${src}/gh`, `${dir}/api/gh`, { recursive: true });
   // Serve UI translations and extension lookups from this site instead of makecode.com, also on localhost.
   cpSync(`${src}/translations`, `${dir}/translations`, { recursive: true });

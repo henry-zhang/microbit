@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>小飞车课桌 · MakeCode 和小飞车</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <p class="back"><a id="back-lesson" href="../index.html">返回课文</a> · <a href="../index.html">总目录</a></p>
+    <h1>小飞车课桌</h1>
+    <p>课上的程序会自己装上，不用上传。左边还是 MakeCode，用来搭积木、下载。右边是小飞车，用来看轮子和超声波。</p>
+  </header>
+
+  <div class="box warn" id="start-note">
+    <strong>左边的启动不会带动右边的车</strong>
+    MakeCode 左边那颗启动、停止、重新启动，只驱动官方那块 micro:bit 板子。它不会把轮子速度、超声波厘米数送到我们的页面。右边的小飞车按左边现在这份程序自己跑。改完积木，右边会跟着换。拖书、推摇杆、按 A 和 B，请在右边做。
+  </div>
+
+  <p id="desk-status" class="status">正在装上课上的程序。不用上传。</p>
+  <p id="desk-warn" class="warn" hidden></p>
+
+  <div class="desk">
+    <section class="pane">
+      <h2>MakeCode</h2>
+      <iframe id="makecode" title="MakeCode 中文编辑器" allow="usb; autoplay; camera; microphone"></iframe>
+    </section>
+    <section class="pane pane-car">
+      <h2>小飞车</h2>
+      <iframe id="car" title="小飞车面板" src="../panel/?embed=1"></iframe>
+    </section>
+  </div>
+
+  <script src="../panel/lzma_worker.js"></script>
+  <script src="../panel/hex-source.js"></script>
+  <script src="embed.js"></script>
+</body>
+</html>

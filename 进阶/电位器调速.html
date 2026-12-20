@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>08 电位器调速</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>08 电位器调速</h1>
+  <p>光敏继续留在 P3 P0。电位器插到板上印着 P6 P4 的口。拧旋钮，小飞车前进快慢跟着变。先架空看轮子，再放到地上。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-电位器调速.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>今天只干这一件事</strong>旋钮拧到一端，轮子停或很慢；拧到另一端，两轮同向慢转到约 100。速度上限先用 100，不要用 255。</div>
+  <div class="box note"><strong>和光敏分开插</strong>光敏留在 <code>P3 P0</code>，积木选 P0P3。电位器插 <code>P6 P4</code>，积木选 P4P6。两样可以同时留在车上。摇杆以后用 P2 P1，这一课先不要插到那里。</div>
+  <label class="check"><input type="checkbox" data-key="pot-have"><span><b>找到电位器模块</b><small>小板上有可拧的旋钮。套装传感器里有它。</small></span></label>
+
+  <h2>1. 电位器插到 P6 P4</h2>
+  <p>开关先关掉。左轮还是 M1，右轮还是 M3，黑线靠近电池。光敏如果已经在 P3 P0，留着。把电位器插进印着 <code>P6 P4</code> 的口，插到底。</p>
+  <figure class="example">
+    <img src="../范例/电位器接P4P6.png" alt="电位器插在板上印着 P6 P4 的口，光敏仍留在 P3 P0">
+    <figcaption>板上印 P6 P4。MakeCode 积木里选 P4P6。光敏不用拔。</figcaption>
+  </figure>
+  <div class="gate">
+    <strong>检查点：电位器在 P6 P4，光敏还在吗</strong>
+    <p class="go">看见了：去装电位器调速程序。</p>
+    <p class="back">没看见：换到印着 P6 P4 的口。电机回到 <a href="../02-拼车单轮.html">02</a> 的 M1 / M3。</p>
+  </div>
+
+  <h2>2. 装上电位器调速程序</h2>
+  <div class="box ok">
+    <strong>现成程序</strong>
+    <p><a class="hex" href="../程序/microbit-电位器调速.hex" download>下载 microbit-电位器调速.hex</a></p>
+    <p>拖进 MICROBIT 磁盘。拖进已经打开的 MakeCode，能看到：一直读取电位器 P4P6（0～1023），映射成 0～100，再送给 M1 和 M3。按 B 两轮停，按 A 重新开始。</p>
+  </div>
+  <figure class="example">
+    <img src="../范例/电位器调速-程序.png" alt="无限循环：电位器 P4P6 映射成速度后驱动 M1 和 M3">
+    <figcaption>电位器在 SuperBitV2 模拟类，引脚 P4P6。映射在「数学」里。直流电机在 SuperBitV2。扩展仍是 <code>https://github.com/YahboomTechnology/SuperBitLibV2</code>。</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>下载上面的 hex，拖进 MICROBIT 磁盘。</li>
+    <li>想自己搭：按图找「电位器」「映射」「直流电机」。引脚选 P4P6。</li>
+  </ol>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。现成程序拖进 MakeCode 后，也能对照这些积木。图上按 B 就是：将 stopped 设为 true，两轮速度写成 0，再显示叉。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。速度那个变量如果叫 speed，不要和 stopped 混在一起。</li>
+    <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续按旋钮改速度。否则才读电位器开车。</li>
+  </ol>
+
+  <h2>3. 先架空拧旋钮</h2>
+  <ol class="steps">
+    <li>车拿在手里，打开开关。</li>
+    <li>慢慢拧旋钮。两只轮子同向转，速度跟着变。</li>
+    <li>拧到差不多一端，轮子应接近停下。</li>
+    <li>架空看对了，再放到空地上。旁边不要有楼梯。看完关掉开关。</li>
+  </ol>
+  <div class="box warn"><strong>正方向</strong>官方说明：接线端字朝下时，白色标记在右下角附近是起点（读数偏小）。拧反了就反方向拧，或把映射的 0 和 100 对调。</div>
+  <div class="gate">
+    <strong>检查点：拧旋钮速度会变，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：拧旋钮速度会变。按右边的 B，两轮停，点阵是叉。按左边的 A，程序从头再跑。关掉开关。电位器留着。下一步 <a href="红外挡停.html">09 红外挡停</a>。</p>
+    <p class="back">没看见：确认插在 P6 P4，积木是 P4P6。一直全速或一直停，再下载一次 hex。轮子转向反了，看黑线方向。</p>
+  </div>
+
+  <h2>同车小改（由易到难）</h2>
+  <ol class="steps">
+    <li><strong>易：</strong>自己加一块「当按钮 A+B 同时按下」，把电位器数值滚动显示在点阵上，方便对照 0～1023。单独按 A 仍然是重新开始。现成程序里按 A 就是从头再跑。</li>
+    <li><strong>中：</strong>把映射上限从 100 改成 150。先架空，再上地。</li>
+    <li><strong>难：</strong>速度小于 20 就停（两轮 0），大于等于 20 才按映射速度走，避免微微拧就爬。光敏仍可留在 P3 P0。</li>
+  </ol>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-电位器调速.hex">电位器调速</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="../index.html">总目录</a>
+    <a class="card ghost" href="点阵指北.html">上一课：点阵指北</a>
+    <a class="card" href="红外挡停.html">下一课：红外挡停</a>
+  </div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>02 拼车，让一个轮子转 · 小飞车从 0 到 1</title>
+<link rel="stylesheet" href="公共/common.css">
+</head>
+<body>
+<header>
+  <a href="index.html">总目录</a>
+  <h1>02 拼车，让一个轮子转</h1>
+  <p>约 90 分钟 · 看见左轮转就可以收</p>
+</header>
+<main>
+
+      <div class="box tip"><strong>今天做完这三件</strong>拼好小飞车，左轮接 M1、右轮接 M3，再让左边一个轮子转。车始终架空，轮子离开桌面，不要放到地上。</div>
+      <h3>1. 按五张图拼车</h3>
+      <p>只拼积木，先不写程序。每一张都从左到右、从上到下做完，再看下一张。</p>
+      <figure class="example">
+        <img src="范例/拼车-13.jpg" alt="小飞车组装第 13 页，先装底盘和两个红色电机">
+        <figcaption>第 13 页：先装底盘和两个红色电机。蓝框零件用完再拿下一格。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/拼车-14.jpg" alt="小飞车组装第 14 页，装上扩展板和万向轮">
+        <figcaption>第 14 页：扩展板立在车身上，电池朝上。灰色万向轮按这一页装。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/拼车-15.jpg" alt="小飞车组装第 15 页，装车头盖和两侧挡板">
+        <figcaption>第 15 页：盖上车头，再装左右两块挡板。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/拼车-16.jpg" alt="小飞车组装第 16 页，装侧梁">
+        <figcaption>第 16 页：把两侧的梁和销钉补上。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/拼车-17.jpg" alt="小飞车组装第 17 页，装上轮子">
+        <figcaption>第 17 页：套上两个红色驱动轮。拼完在桌上推一推，轮子要能自己转，不要蹭到积木。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>两个红色电机分在左右。车头朝前时，左边是左轮，右边是右轮。</li>
+        <li>电机上的红线和黑线先不要硬拽。</li>
+        <li>micro:bit 金色触点朝下，插进扩展板，插到底。</li>
+      </ol>
+      <div class="gate">
+        <strong>检查点：车拼好了吗</strong>
+        <p class="go">看见了：两个红色驱动轮着地，灰色万向轮也在图上的位置，你能指出车头。去接线。</p>
+        <p class="back">没看见：轮子蹭到积木，或少了万向轮。停在这一页，从第 13 页再对一次。先不要插电机线。</p>
+      </div>
+      <h3>2. 左轮接 M1，右轮接 M3</h3>
+      <p>两根黑线都靠近电池。插反了，车会往后跑，或者一边转一边不转。</p>
+      <figure class="example">
+        <img src="范例/电机口位置.png" alt="扩展板上用红框标出的电机口">
+        <figcaption>红框是电机口。小飞车用 M1 和 M3。M2、M4 先空着。</figcaption>
+      </figure>
+      <div class="wire">
+        <div class="chip"><b>左轮电机 → M1</b>黑线靠近电池那一侧。</div>
+        <div class="chip"><b>右轮电机 → M3</b>黑线靠近电池那一侧。</div>
+      </div>
+      <figure class="example">
+        <img src="范例/双电机接线.png" alt="左边红色电机插在 M1，右边红色电机插在 M3，黑线靠近电池">
+        <figcaption>对着这张图插。左边电机进 M1，右边电机进 M3。黑线靠近电池。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>看扩展板上印的字，把左轮插头插进 M1，听一下是否插紧。</li>
+        <li>右轮插进 M3，黑线也靠电池。</li>
+        <li>多余的线收拢，不要拖到轮子上。</li>
+      </ol>
+      <div class="gate">
+        <strong>检查点：线插对了吗</strong>
+        <p class="go">看见了：左轮在 M1、右轮在 M3，两根黑线都靠近电池。去写程序。</p>
+        <p class="back">没看见：指不出，或黑线朝外。对照上面的接线图重插。先不要打开开关。</p>
+      </div>
+      <div class="box warn"><strong>先别通电跑</strong>下一节看完轮子转向之前，不要把车放到地上。</div>
+      <h3>3. 让左边一个轮子转</h3>
+      <p>把小车架空，轮子离开桌面。开关先关掉。这一节只看插在 M1 上的左轮。右轮可以先留在 M3 上，也可以先拔下来。</p>
+      <figure class="example">
+        <img src="范例/点扩展.png" alt="在积木分类最下面点扩展">
+        <figcaption>点左边分类里的「扩展」。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/搜索SuperBit扩展.png" alt="搜索框里粘贴 SuperBit 扩展地址，然后点 SuperBitV2">
+        <figcaption>地址贴进搜索框，点放大镜。出来 SuperBitV2 这张卡片后再点它。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>打开 <a href="car/lesson.html?hex=microbit-驱动电机.hex">小飞车模拟器</a>。驱动电机的程序会自己装上，不用上传。左边还是 MakeCode，右边看左轮转。也可以另开 <a href="https://makecode.microbit.org/?lang=zh-cn" target="_blank" rel="noopener">MakeCode 中文页面</a>，新建一个项目，名字叫「驱动电机」。</li>
+        <li>在左边点「扩展」。粘贴 <code>https://github.com/YahboomTechnology/SuperBitLibV2</code>，再点搜索。</li>
+        <li>点 SuperBitV2 卡片。左边出现 SuperBitV2 之后，才能找到「直流电机」。</li>
+      </ol>
+      <figure class="example">
+        <img src="范例/电机积木位置.png" alt="基本里有显示图标和无限循环，SuperBitV2 里有直流电机">
+        <figcaption>「显示图标」「无限循环」「暂停」在蓝色的「基本」里。「直流电机」在 SuperBitV2 里。电机口选 M1。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/驱动电机程序.png" alt="开机显示爱心，按 B 停下并显示叉，按 A 重置，无限循环里电机速度依次是 255、0、-255">
+        <figcaption>照着搭：开机显示爱心。按 B 把轮子停住并显示叉。按 A 重置。循环里 M1 先 255，停 1000 毫秒，再 0，停 1000 毫秒，再 -255，停 1000 毫秒。停下以后，循环里先不要继续转。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>「当开机时」里放「显示图标」，选爱心。</li>
+        <li>旁边放「无限循环」。里面放三块「直流电机」，口都是 M1，速度分别是 255、0、-255。</li>
+        <li>每块电机下面放「暂停」，时间都是 1000 毫秒。</li>
+        <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>，不要写成 STOP。「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+        <li>点左边「输入」，旁边放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到这块红色积木上。M1 速度写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。再放「当按钮 A 被按下时」：里面放「重置」。「重置」在「高级」里的「控制」。</li>
+        <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。条件放 stopped：stopped 为 true 时，M1 速度写成 0，保持停下，不要继续原来的动作；否则才做正转、停、反转。每次暂停后，如果已经停了，就先不要继续转。</li>
+        <li>点「下载」。弹出窗口时，点「下一步」，再点 Download as File（下载为文件），不要点 Pair。</li>
+        <li>把下载的文件拖进 MICROBIT 磁盘。打开电池开关。车仍然架空。</li>
+      </ol>
+      <div class="box ok">
+        <strong>完整程序，想先测试就点这里</strong>
+        <p>这是按上面这张图做好的程序，里面已经有按 B 停下、按 A 重新开始。</p>
+        <p><a class="hex" href="程序/microbit-驱动电机.hex" download>下载 microbit-驱动电机.hex</a></p>
+        <p>导入 MakeCode：先打开 MakeCode 网页，再把这个文件拖进页面，就能看到积木。</p>
+        <p>装进主板：把同一个文件拖进 MICROBIT 磁盘。点阵先是爱心，左轮正转 1 秒、停 1 秒、反转 1 秒。拖进 MakeCode 还能看到：按 B 左轮停并显示叉，按 A 程序重新开始。</p>
+      </div>
+      <figure class="example">
+        <img src="范例/点阵爱心.png" alt="micro:bit 点阵显示爱心">
+        <figcaption>先看到这个爱心，左轮才开始转。</figcaption>
+      </figure>
+      <div class="box note"><strong>测试时按 B 和 A</strong>轮子在转时按右边的 B：左轮停，点阵是叉。按左边的 A：程序从头再跑，又是爱心，左轮再转。车还架空。</div>
+      <div class="box warn"><strong>安全</strong>手指不要伸进还在转的轮子。速度用图上的 255 和 -255。车不要放到地上，下一课再用方向键开。</div>
+      <div class="gate">
+        <strong>检查点：左轮会转，B 能停、A 能重来吗</strong>
+        <p class="go">看见了：架空时先是爱心，然后左轮正转 1 秒、停 1 秒、反转 1 秒。按右边的 B，左轮停，点阵是叉。按左边的 A，又是爱心，左轮再转。关掉开关，打开下一课。</p>
+        <p class="back">没看见：没有爱心，或轮子不转。先点上面的完整程序，再拖进磁盘。轮子会转，但按 B 不停，或按 A 不重来，把按钮积木和 stopped 补上再下载。仍然不转，回到「线插对了吗」。转的是右轮，就是左右插反了，回到 M1 和 M3。先不要打开 <a href="03-遥控开走.html">03 遥控开走</a>。</p>
+      </div>
+    
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="car/lesson.html?hex=microbit-驱动电机.hex">拼车，让一个轮子转</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="index.html">总目录</a>
+    <a class="card ghost" href="01-点亮笑脸.html">上一课</a>
+    <a class="card" href="03-遥控开走.html">下一课：遥控开走</a>
+  </div>
+</main>
+<script src="公共/checklist.js"></script>
+
+</body>
+</html>

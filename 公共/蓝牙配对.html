@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>蓝牙配对和常见问题</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <a href="index.html">课前准备列表</a>
+  <h1>蓝牙配对和常见问题</h1>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=小飞车.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <p>开车用平板上的 <strong>Yahboom</strong>。配对在 App 里面做，不要先到系统设置里自己配对。主板里必须已经放进这节课的蓝牙程序，否则列表里即使出现名字也开不了车。</p>
+  <p><a class="hex" href="../程序/小飞车.hex" download>下载 小飞车.hex</a></p>
+  <p>点链接把完整程序下载到电脑，再拖进 MICROBIT 磁盘。拖进已经打开的 MakeCode 也能看到积木：开机显示 S，连上蓝牙变成笑脸，方向键控制两个轮子。开车时不用做 RGB Lights 和 Mode。测试时按主板右边的 B：两轮停，点阵是叉。按左边的 A：程序重新开始，点阵回到 S，再连一次平板。</p>
+  <p>App 还没装的，先看 <a href="平板要装的App.html">平板要装的 App</a>。灯不亮先看 <a href="充电.html">充电</a>。</p>
+
+  <h2>配对前的 4 个勾</h2>
+  <ol class="steps">
+    <li>蓝牙程序已经下载进主板，下载时黄灯闪过。</li>
+    <li>USB 可以拔掉。扩展板开关打开，主板灯稳定亮着。</li>
+    <li>平板蓝牙已打开。Yahboom 请求蓝牙时点了允许。</li>
+    <li>旁边没有另一台手机或平板连着这块板。一块 micro:bit 同时只能连一台。</li>
+  </ol>
+
+  <h2>第 1 步：只在 Yahboom 里连接</h2>
+  <figure class="example">
+    <img src="../范例/蓝牙显示S.png" alt="还没连上时，点阵显示 S">
+    <figcaption>开关打开后，还没连上时，主板上是这个 S。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/搜索蓝牙.png" alt="点 Search Bluetooth devices 搜索设备">
+    <figcaption>靠近小车等一会儿会自动连上。没有就点这个蓝色按钮。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/笑脸和哭脸.png" alt="连上是笑脸，断开是哭脸">
+    <figcaption>连上变成笑脸。断开变成哭脸。</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>车先拿在手里，轮子不要贴着桌布。</li>
+    <li>打开 Yahboom，找到搜索、连接或设备列表。</li>
+    <li>等几秒，列表里会出现类似 <code>BBC micro:bit</code> 的名字，后面可能有一串字母。</li>
+    <li>教室里有好多块板时，不要点第一个。看自己这块板屏幕上的图案，和 App 里弹出的图案对上，再点它。</li>
+    <li>弹出「蓝牙配对请求」就点<strong>配对</strong>。如果要你看主板灯的图案选一个一样的，就选和主板现在显示的那个相同的图案。</li>
+    <li>连上之后，App 里的方向键能用。先点一次前进，看轮子转向，再把车放到地上。</li>
+  </ol>
+  <div class="box note"><strong>怎样算配对成功</strong>松手或点停止时轮子会停；点前进轮子转。只是列表里看到名字、轮子完全没反应，还没有连上。车要停稳，按主板右边的 B。要重新开始，按左边的 A。</div>
+  <div class="box warn"><strong>不要这样配</strong>不要先打开平板的「设置 → 蓝牙」，自己点 BBC micro:bit。在设置里配过一次，App 里经常会连不上。已经在设置里配过的，做下面「问题 2」。</div>
+
+  <h2>第 2 步：下课断开</h2>
+  <ol class="steps">
+    <li>在 Yahboom 里断开连接，或直接关掉 App。</li>
+    <li>扩展板电源开关关掉。</li>
+    <li>下次上课从第 1 步再连。一般不用重新下载程序。</li>
+  </ol>
+
+  <h2>常见问题</h2>
+  <div class="table-scroll">
+<table>
+    <tr><th>现象</th><th>先做这一件</th></tr>
+    <tr>
+      <td>列表是空的，搜不到</td>
+      <td>确认开关开着、灯亮着。关掉 App 再打开。安卓平板再允许「附近设备」或定位。仍没有，就把蓝牙程序的 hex 重新拖进主板，等灯闪完再搜。</td>
+    </tr>
+    <tr>
+      <td>设置里能看到板子，App 里连不上</td>
+      <td>到平板「设置 → 蓝牙」，找到 BBC micro:bit，点忽略这台设备。关掉蓝牙，再打开。只从 Yahboom 里重新连接。</td>
+    </tr>
+    <tr>
+      <td>有好几个 BBC micro:bit</td>
+      <td>看自己主板屏幕上的图案，和 App 弹出的图案一致再点。不要连同学的。</td>
+    </tr>
+    <tr>
+      <td>刚才还能开，突然断开</td>
+      <td>先点停止。看电池：灯变暗或自己重启，就去充电。人不要离车超过大约 5 米。确认没有第二台设备连上去。</td>
+    </tr>
+    <tr>
+      <td>显示已连接，轮子不动</td>
+      <td>这多半不是配对问题。看电机是否插紧：左轮 M1，右轮 M3，黑线靠近电池。车先架空再点前进。</td>
+    </tr>
+    <tr>
+      <td>方向反了，或只会转圈</td>
+      <td>配对是好的。黑线是否都靠电池一侧；两只轮子有没有装反左右。</td>
+    </tr>
+    <tr>
+      <td>点了 RGB Lights 或 Mode 没有反应</td>
+      <td>这两页跳过。用左边的方向键和钢琴键。</td>
+    </tr>
+    <tr>
+      <td>钢琴有声音，车不动</td>
+      <td>蓝牙已连上。检查电池电量够不够带动电机，以及 M1、M3 的插头。</td>
+    </tr>
+    <tr>
+      <td>重新下载过程序之后连不上</td>
+      <td>下载会换掉原来的蓝牙状态。按「问题 2」忽略设备，再从 Yahboom 配一次。</td>
+    </tr>
+    <tr>
+      <td>iPad 点了配对没反应</td>
+      <td>设置里蓝牙是开的。关掉 Yahboom，从屏幕下方划掉它再打开。仍不行就重启平板蓝牙：关 10 秒再开。</td>
+    </tr>
+  </table>
+</div>
+
+  <div class="box tip"><strong>仍然不行时的重置顺序</strong>关电源 → 设置里忽略 BBC micro:bit → 重新下载本课的 hex → 打开电源 → 只打开 Yahboom 再配一次。不要同时打开 micro:bit App 去连同一块板。</div>
+
+  <div class="links">
+    <a class="card ghost" href="平板要装的App.html">返回 App 安装</a>
+    <a class="card ghost" href="充电.html">去充电</a>
+  </div>
+</main>
+<script src="checklist.js"></script>
+</body>
+</html>

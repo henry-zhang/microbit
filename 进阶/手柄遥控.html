@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>12 手柄遥控</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>12 手柄遥控</h1>
+  <p>车不用拆。用第二块 micro:bit 当手柄，无线电遥控，不是平板上的 Yahboom。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-手柄遥控-小飞车.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>车上的主板：按右边的 B，两轮停，点阵是叉；按左边的 A，车上程序从头再跑，又显示笑脸。手柄上的主板：按右边的 B，手柄停下，不再发开车命令，点阵是叉；按左边的 A，手柄程序从头再跑。要拿起车，先按车上的 B。</div>
+  <div class="box warn"><strong>要第二块板</strong>还要摇杆手柄。没有时回 <a href="../index.html">总目录</a>。套装里的蓝色摇杆模块是另一件东西，课在 <a href="摇杆认方向.html">20 摇杆认方向</a>。</div>
+  <label class="check"><input type="checkbox" data-key="handle-have"><span><b>第二块主板和手柄都在桌上</b><small>手柄上能看见摇杆和绿、黄、红、蓝四颗按钮。</small></span></label>
+  <div class="gate">
+    <strong>检查点：手柄在不在</strong>
+    <p class="go">看见了：平板上的 Yahboom 先关掉。车和手柄各用自己的主板。</p>
+    <p class="back">没看见：不要把小飞车上的主板拔下来当手柄。去 <a href="红绿信号.html">11 红绿信号</a> 或 <a href="小飞车避障.html">13 避障</a>。</p>
+  </div>
+
+  <h2>1. 两块主板，各放一个程序</h2>
+  <p>开关都先关掉。车用 USB 连电脑时，手柄不要同时插着，一次只出现一个 MICROBIT 磁盘。</p>
+  <ol class="steps">
+    <li>车上的主板：下载 <a href="../程序/microbit-手柄遥控-小飞车.hex" download>microbit-手柄遥控-小飞车.hex</a>，拖进车上的 MICROBIT 磁盘。</li>
+    <li>拔下车上的线。手柄上的主板连上电脑，下载 <a href="../程序/microbit-手柄摇杆控制.hex" download>microbit-手柄摇杆控制.hex</a>，拖进手柄的磁盘。</li>
+    <li>两块都装回去。先开车的开关：点阵是笑脸。再开手柄：先是爱心，然后变成 X。X 表示还没在发命令。</li>
+    <li>两块会自己配对。不用打开手机蓝牙。这两份文件拖进 MakeCode 都能打开：车上的程序在收到 A 时两轮 255 前进，手柄摇杆向上就发出 A。</li>
+    <li>先拿车在手里。向前推摇杆，轮子转。按车上右边的 B：两轮停，点阵是叉。按车上左边的 A：又是笑脸，再推摇杆还能开。手柄上同样可以按 B 停下、按 A 重新开始。</li>
+  </ol>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>车上和手柄上的程序都要能停。变量名字是 <code>stopped</code>，不是 STOP。两块主板各搭一遍下面这些积木。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。车上这块：M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。手柄这块：停下后不要再发开车命令，点阵也显示叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，保持停下，不要继续原来的动作。车上就把两轮速度写成 0；手柄就不要再发开车命令。</li>
+  </ol>
+  <figure class="example">
+    <img src="../范例/手柄按键.png" alt="手柄摇杆标着前进、后退、左旋、右旋，右边四颗按钮是绿灯、黄灯、红灯、蓝灯">
+    <figcaption>摇杆：上前进，下后退，左是左旋，右是右旋。四颗圆按钮换灯的颜色。按下摇杆，灯会关掉。</figcaption>
+  </figure>
+  <div class="box note"><strong>还有一个重力程序</strong><a class="hex" href="../程序/microbit-手柄重力控制.hex" download>下载 microbit-手柄重力控制.hex</a> 摇杆这个先玩熟，再换到手柄主板上。倾斜手柄时，点阵箭头朝上是前进，朝下是后退，朝左、朝右是左旋和右旋。平放是停止，点阵是叉。按下摇杆不会关灯。</div>
+  <div class="gate">
+    <strong>检查点：推摇杆车会动，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：车上是笑脸，向前推摇杆车往前。按车上右边的 B，两轮停，点阵是叉。按车上左边的 A，又是笑脸，再推还能开。先拿在手里看轮子，再放到地上。下一步是 <a href="小飞车避障.html">13 超声波避障</a>。</p>
+    <p class="back">没看见：手柄停在 X，车不动。两块都关一次再开，车上要是笑脸。仍不动，确认车上的文件是「手柄遥控-小飞车」，不是平板用的小飞车.hex。车会开但按车上的 B 不停，把两份新程序再各拖一次。</p>
+  </div>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-手柄遥控-小飞车.hex">手柄遥控 · 车上程序</a>、<a href="../car/lesson.html?hex=microbit-手柄摇杆控制.hex">手柄遥控 · 摇杆手柄</a>、<a href="../car/lesson.html?hex=microbit-手柄重力控制.hex">手柄遥控 · 重力手柄</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

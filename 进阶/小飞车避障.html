@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>13 超声波避障</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>13 超声波避障</h1>
+  <p>改装课（总目录 13）：车头加上超声波。前面近于 10 厘米，车自己往右转；前面空着，就一直往前走。比换程序多改几块积木。</p>
+</header>
+<main>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>今天只加这一样</strong>小飞车已经能用平板开走，再做避障。不要拆去拼铁甲圣手，也不要装摄像头。</div>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=小飞车避障.hex">小飞车模拟器</a>。避障程序会自己装上，不用上传。左边 MakeCode，右边拖书看超声波厘米数和轮子。</div>
+  <div class="box warn"><strong>轮子不转时，先看口</strong>这节课不用的感应器先拔掉，摇杆也先拔掉。轮子不动，先看超声波插在哪一口，不要只看车头上有没有这块模块。这辆车的超声波要在板上印着 P9 P10 的口，积木选 P10P9。插错口时，结果不一定每次都一样。</div>
+  <label class="check"><input type="checkbox" data-key="avoid-car-ok"><span><b>小飞车还能开</b><small>点阵能变成笑脸，方向键能从起点开到终点。</small></span></label>
+  <div class="gate">
+    <strong>检查点：小飞车现在还能开走吗</strong>
+    <p class="go">看见了：关掉开关，去按避障的组装图改车头。</p>
+    <p class="back">没看见：回到 <a href="../03-遥控开走.html">03 遥控开走</a>。先不要加超声波。</p>
+  </div>
+
+  <h2>1. 按组装图 151 到 156 页改车头</h2>
+  <p>套装组装图里，小飞车避障是第 151 页到第 156 页。一页上的零件用完，再翻下一页。超声波有两个圆的一边，朝前。</p>
+  <figure class="example">
+    <img src="../范例/避障-151.jpg" alt="小飞车避障组装第 151 页">
+    <figcaption>第 151 页。从这里开始。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/避障-152.jpg" alt="小飞车避障组装第 152 页">
+    <figcaption>第 152 页。蓝框里的零件用完再翻页。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/避障-153.jpg" alt="小飞车避障组装第 153 页">
+    <figcaption>第 153 页。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/避障-154.jpg" alt="小飞车避障组装第 154 页，扩展板装上车身">
+    <figcaption>第 154 页。扩展板装上车身。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/避障-155.jpg" alt="小飞车避障组装第 155 页，装上轮子">
+    <figcaption>第 155 页。装上轮子。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/避障-156.jpg" alt="小飞车避障组装第 156 页，超声波装在车头">
+    <figcaption>第 156 页。超声波装在车头，两个圆朝前。装成这样就可以接线。</figcaption>
+  </figure>
+  <div class="gate">
+    <strong>检查点：超声波在车头，两个圆朝前吗</strong>
+    <p class="go">看见了：和最后一页一样。去接线。</p>
+    <p class="back">没看见：停在对不上的那一页，从第 151 页再对一次。先不要插线。</p>
+  </div>
+
+  <h2>2. 电机还是 M1、M3，超声波插 P9 P10</h2>
+  <p>开关先关掉。看扩展板上印的字。官方避障课把超声波插在 P1、P2 那一口。这辆车把 P2 P1 留给摇杆，所以超声波改插印着 <code>P9</code> 和 <code>P10</code> 的口。MakeCode 积木里选 P10P9。</p>
+  <ol class="steps">
+    <li>左边电机插 M1，右边电机插 M3。黑线靠近电池。</li>
+    <li>摇杆和其它这节课不用的感应器先拔掉。超声波的插头插进印着 <code>P9 P10</code> 的口。插到底。</li>
+    <li>光敏、电位器、红外这节课也不用，先拔掉。轮子不转时，核对这些插头在哪一口。</li>
+    <li>M2、M4 空着。舵机先不插。</li>
+  </ol>
+  <figure class="example">
+    <img src="../范例/超声波接P10P9.png" alt="超声波插在板上印着 P9 P10 的口，摇杆留在 P2 P1">
+    <figcaption>板上印 P9 P10。积木选 P10P9。这节课先把摇杆拔掉。</figcaption>
+  </figure>
+  <label class="check"><input type="checkbox" data-key="avoid-wired"><span><b>三处都插好了</b><small>左 M1，右 M3，超声波 P9 P10。黑线靠近电池。</small></span></label>
+  <div class="gate">
+    <strong>检查点：线插对了吗</strong>
+    <p class="go">看见了：去写程序。车先拿在手里，轮子离开桌面。</p>
+    <p class="back">没看见：超声波插到别的口了。换到印着 P9 P10 的那一口。</p>
+  </div>
+
+  <h2>3. 照这张图搭积木</h2>
+  <p>打开 <a href="https://makecode.microbit.org/?lang=zh-cn" target="_blank" rel="noopener">MakeCode 中文页面</a>，新建项目，名字叫「避障」。扩展还是 <code>https://github.com/YahboomTechnology/SuperBitLibV2</code>。点到出现 SuperBitV2 再拖积木。</p>
+  <figure class="example">
+    <img src="../范例/小飞车避障程序.png" alt="无限循环里先显示笑脸。超声波 P10P9 小于 10 时，M1 速度 100、M3 速度 0；否则 M1 和 M3 都是 100">
+    <figcaption>照着搭。图上是避障判断。旁边还要放按 B 停下、按 A 重新开始：将 stopped 设为 true，两轮速度写成 0，再显示叉。笑脸在「无限循环」里面。「如果为…否则」在「逻辑」里。直流电机在 SuperBitV2 里。超声波在 SuperBitV2 数字类里，引脚选 P10P9，比较选小于，数字是 10。速度用 100 和 0，不要改成 255。</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>放「无限循环」。里面先放「显示图标」，选笑脸。</li>
+    <li>再放「如果为…否则」。条件是「超声波」，引脚 P10P9，小于 10。</li>
+    <li>「则」里面：M1 速度 100，M3 速度 0。这是右转：右轮停，左轮还转。</li>
+    <li>「否则」里面：M1 和 M3 都是 100。两个轮子一起往前。</li>
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>，不要写成 STOP。「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。点左边「输入」，旁边放「当按钮 B 被按下时」：里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点「基本」，放「显示图标」，选叉。再放「当按钮 A 被按下时」：里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续原来的避障动作；否则才做避障判断。</li>
+  </ol>
+  <div class="box ok">
+    <strong>想先看轮子会不会转</strong>
+    <p><a class="hex" href="../程序/小飞车避障.hex" download>下载 小飞车避障.hex</a></p>
+    <p>把文件拖进 MICROBIT 磁盘就能先试。拖进已经打开的 MakeCode，能看到笑脸，超声波引脚 P10P9 小于 10 时 M1 是 100、M3 是 0，否则两个都是 100。按 B 两轮停并显示叉，按 A 重新开始。</p>
+  </div>
+  <div class="box warn"><strong>先拿在手里试</strong>这个程序一运行轮子就会转。打开开关前，车拿在手里，轮子不要贴着桌布。手掌挡在超声波前面，再把手拿开。</div>
+  <div class="gate">
+    <strong>检查点：手挡在前面时会右转，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：点阵是笑脸。手挡住时右轮停、左轮转；手拿开时两个轮子都转。按右边的 B，两轮停，点阵是叉。按左边的 A，程序从头再跑。可以放到地上。</p>
+    <p class="back">没看见：两个轮子一起停，或一起转个不停。先看超声波是不是插在 P9 P10、积木是不是 P10P9，这节课不用的感应器有没有拔掉。不要只看模块在不在车上，要看口。图上的小于 10 有没有搭反。右轮不停，就是 M3 在「则」里面不是 0。</p>
+  </div>
+
+  <h2>4. 放到地上，用一本书当障碍</h2>
+  <ol class="steps">
+    <li>找一块空地。前方用一本竖着的厚书当墙。旁边不要有楼梯。</li>
+    <li>车头对着书，距离大约一臂远。打开开关。</li>
+    <li>车自己往前走。离书近了，往右转，书还留在原地。</li>
+    <li>看完关掉开关。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：车会自己躲开书，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：靠近书就右转，前面空着就直行。按右边的 B，车停，点阵是叉。按左边的 A，程序从头再跑。下一步去做 <a href="见光避障.html">14 见光避障</a>。</p>
+    <p class="back">没看见：车直直撞上书。先拿起来，回到「手挡在前面」那一关。轮子方向反了，看两根黑线是不是都靠近电池。</p>
+  </div>
+  <div class="links">
+    <a href="../index.html">总目录</a>
+    <a class="card ghost" href="下一辆车.html">铁甲圣手那些以后再拼</a>
+  </div>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=小飞车避障.hex">超声波避障</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

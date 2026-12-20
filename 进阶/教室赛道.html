@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>16 教室赛道</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>16 教室赛道</h1>
+  <p>用胶带、书本和色卡在教室里搭一条小赛道。发令后全靠车上程序，练中小学智能车任务赛里常见的几件事。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=小飞车避障.hex">小飞车模拟器</a>。避障程序会自己装上，不用上传。左边还是 MakeCode，右边拖书看轮子。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box warn"><strong>这是校内训练，不是某项国赛报名说明</strong>「驾驭未来」无人驾驶智能车等正式赛，常要求 Arduino 板，并且赛中禁止通讯。本页用小飞车练同样的能力：自主走、避障、红绿信号、暗区点灯。不能拿本页当官方规则。</div>
+  <div class="box tip"><strong>先做完这些改装再来</strong><a href="颜色认停.html">10</a> / <a href="红绿信号.html">11</a>、<a href="小飞车避障.html">13</a> 超声波避障，最好再会 <a href="天黑开车灯.html">05</a>。循迹见 <a href="灰度循迹.html">15 灰度循迹</a>。手柄和摄像头这节不用。</div>
+
+  <h2>比赛里常考什么 · 我们怎么练</h2>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+  <table>
+    <thead>
+      <tr><th>常见要求</th><th>教室里怎么做</th><th>用哪一课</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>发令后全自主，禁止遥控触车</td><td>程序下好再发令；平板蓝牙退出</td><td>本页规则</td></tr>
+      <tr><td>直行一段路</td><td>地上贴 2 米以上通道</td><td>电机直行 100</td></tr>
+      <tr><td>避障 / 绕行人</td><td>通道里放书本</td><td><a href="小飞车避障.html">13 超声波避障</a></td></tr>
+      <tr><td>红灯停、绿灯行</td><td>红绿卡纸贴近颜色模块</td><td><a href="红绿信号.html">11 红绿信号</a></td></tr>
+      <tr><td>站点停几秒</td><td>红外看到挡块停 3 秒再走</td><td><a href="红外挡停.html">09</a> 同车小改</td></tr>
+      <tr><td>隧道 / 暗处点灯</td><td>纸箱当桥洞</td><td><a href="天黑开车灯.html">05</a></td></tr>
+      <tr><td>黑线循迹</td><td>地上贴黑胶带；探头朝下离地约 1 cm</td><td><a href="灰度循迹.html">15 灰度循迹开车</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>1. 搭一条简单赛道</h2>
+  <ol class="steps">
+    <li>地面贴胶带或用粉笔，留出大约 40～60 厘米宽的通道，总长至少 2 米，带一个直角弯。</li>
+    <li>弯道后放 1～2 本竖着的书当障碍。</li>
+    <li>准备红卡、绿卡。需要的话再准备一个纸箱隧道（两端开口）。</li>
+    <li>标出起点线。终点可以和起点同一条线（绕一圈回来）。</li>
+  </ol>
+  <label class="check"><input type="checkbox" data-key="track-ready"><span><b>通道、直角弯、书本障碍都摆好了</b><small>色卡和纸箱可选，有就加分项。</small></span></label>
+
+  <h2>2. 车上装哪份程序</h2>
+  <p>初学者先用现成组合，熟练后再自己在 MakeCode 里拼「颜色 + 超声波」。</p>
+  <ul>
+    <li><strong>入门：</strong>先跑 <a href="小飞车避障.html">超声波避障</a>，只练直行和绕书。</li>
+    <li><strong>进阶：</strong>用 <a href="红绿信号.html">红绿信号</a> 在起点先看灯，绿了再换成避障程序跑第二轮（两轮分开练也可以）。</li>
+    <li><strong>挑战：</strong>自己拼：颜色 I2C + 超声波 P9 P10，积木选 P10P9；红则停，绿且前方空则直行，绿且近则右转。光敏还可留在 P3 P0 做隧道灯。</li>
+  </ul>
+  <div class="box note"><strong>发车方式</strong>建议程序里：开机先停着，按主板 A 键才开始跑。这样更像比赛发令。</div>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。这一局用的避障或红绿程序，都要能按 B 紧急停下。步骤在这一页也写全，不用翻回上一课。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续原来的赛道动作。否则才做避障、红绿或其他这一局的判断。</li>
+  </ol>
+
+  <h2>3. 一局怎么比（建议 3 分钟）</h2>
+  <ol class="steps">
+    <li>车放在起点线后，车头不压线。打开开关，等点阵稳定。</li>
+    <li>裁判说「开始」后，选手放开手。车跑起来之后不能碰车，不能开蓝牙遥控。要紧急停下，按右边的 B。要重新跑这一局，按左边的 A。</li>
+    <li>3 分钟内尽量完成下面计分项。回到起点并停稳可结束提前计时。</li>
+    <li>触车、掉零件、用平板开车：本轮 0 分。</li>
+  </ol>
+
+  <h2>4. 计分（校内用）</h2>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+  <table>
+    <thead>
+      <tr><th>完成了什么</th><th>分</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>在通道里连续行驶超过约 2 米</td><td>1</td></tr>
+      <tr><td>完成一个直角转弯且仍在通道里</td><td>1</td></tr>
+      <tr><td>绕开书本，车身没撞上</td><td>2</td></tr>
+      <tr><td>红卡时停住，绿卡时再走</td><td>2</td></tr>
+      <tr><td>钻过纸箱隧道且灯有亮（若做了光敏）</td><td>1</td></tr>
+      <tr><td>回到起点线并停稳</td><td>1</td></tr>
+      <tr><td>沿黑胶带循迹走过一个弯（模块装好且程序可用后）</td><td>2</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>满分约 10 分（未装循迹程序前按 8 分计）。可比两轮，取较高一轮。分数相同看用时短的。</p>
+  <div class="gate">
+    <strong>检查点：至少完成「行驶 2 米 + 绕开一本书」，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：这节训练达标。按右边的 B，车停，点阵是叉。按左边的 A，程序从头再跑。可以回 <a href="../index.html">总目录</a>，或去做 <a href="下一辆车.html">17 拆开重拼</a>。</p>
+    <p class="back">没看见：先单独重做避障课。通道加宽一点，速度保持 100。</p>
+  </div>
+
+  <h2>和正式赛差在哪（心里有数）</h2>
+  <ul>
+    <li>正式智能车任务赛常锁 Arduino；我们是 micro:bit 图形化。加传感器也变不成 Arduino 板。</li>
+    <li>正式赛有标准灯箱、桥洞限高、行人模型；我们用卡纸和书本代替。</li>
+    <li>许多赛有黑线循迹；本套件已另购 emakefun 五路灰度，完整课与 hex 见 <a href="灰度循迹.html">灰度循迹开车</a>。</li>
+    <li>1/10、太阳能、风力车模是另一条器材线，本套件不去凑。</li>
+  </ul>
+
+  <h2 id="parts-line">emakefun 五路灰度循迹</h2>
+  <div class="box ok"><strong>模块</strong>淘宝 emakefun 旗舰店：<strong>五路灰度循迹模块 + ph2.0双头线</strong>（灰度 = V3，白光探头）。完整课见 <a href="灰度循迹.html">15 灰度循迹开车</a>。</div>
+  <ol class="steps">
+    <li>开关先关掉。左轮仍是 M1，右轮仍是 M3。</li>
+    <li>模块用随机 <code>PH2.0</code> 双头线接到扩展板印着 <code>I2C</code> 的口。探头朝下，离地大约 1 厘米，不要被积木挡住。</li>
+    <li><strong>先对线序再通电：</strong>Super:bit 的 I2C 口顺序是 <code>3.3V · SCL · SDA · GND</code>；emakefun 模块侧是 <code>G · V · SDA · SCL</code>。两边丝印不一致时，不要硬插满插——按名称对接：模块 <code>G→GND</code>、<code>V→3.3V</code>、<code>SDA→SDA</code>、<code>SCL→SCL</code>。对不上就改用杜邦散头按名接线。</li>
+    <li>MakeCode 里除了 SuperBitLibV2，再加灰度 V3 扩展：<code>https://github.com/emakefun-makecode-extensions/emakefun_five_line_tracker_v3</code>。（若买成红外版，才用 V2 扩展 <code>…/emakefun_five_line_tracker</code>。）</li>
+    <li>完整接线检查点、现成 hex、线序图与积木图：打开 <a href="灰度循迹.html">灰度循迹开车</a>。</li>
+  </ol>
+  <figure class="example">
+    <img src="../范例/灰度接I2C.png" alt="五路灰度与 Super:bit I2C 按名对接">
+    <figcaption>线序摘要。细节与试车见灰度循迹课。</figcaption>
+  </figure>
+  <div class="box warn"><strong>不要买错</strong>亚博 YB-MX04 八路巡线：官方无 micro:bit/MakeCode 教程，客服说明不能用于 micro:bit。本套件不采购。</div>
+
+  <h2>其它缺口 · 另购能不能补</h2>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+  <table>
+    <thead>
+      <tr><th>缺口</th><th>另购？</th><th>怎么接</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>黑线循迹</td>
+        <td>可以</td>
+        <td>emakefun 五路灰度 + PH2.0 → I2C（线序见上）。课见 <a href="灰度循迹.html">15</a>。不要把盒里红外挡停硬改成贴地巡线。</td>
+      </tr>
+      <tr>
+        <td>认复杂标志 / 行人</td>
+        <td>可以（有限）</td>
+        <td>SEN0305。课见 <a href="HuskyLens认色停车.html">18 认色停车</a>。电源 5V+GND，数据 SCL/SDA。不是国赛「采集再训练」全流程。</td>
+      </tr>
+      <tr>
+        <td>第一视角开车</td>
+        <td>可以</td>
+        <td><a href="摄像头.html">19 WiFi 摄像头</a>。图传；赛中若禁通讯，不能当无人驾驶主方案。</td>
+      </tr>
+      <tr>
+        <td>报「驾驭未来」Arduino 智能车</td>
+        <td>不行</td>
+        <td>规则要 Arduino 板。加传感器也不够，需另立项目。</td>
+      </tr>
+      <tr>
+        <td>太阳能 / 风力 / 1:10 竞速</td>
+        <td>不行</td>
+        <td>整车规格赛项，不是传感器口能补的。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="box tip"><strong>还缺什么</strong>练第一视角再买 YahboomCam；手柄要第二块主板。I2C 口不够再买 Gravity 分线 DFR0759。</div>
+
+  <h2 id="parts-husky">兼容核验（避免再买不支持的）</h2>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+  <table>
+    <thead>
+      <tr><th>模块</th><th>micro:bit / MakeCode？</th><th>依据</th><th>本车注意</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>HuskyLens 原版 SEN0305</strong></td>
+        <td><strong>支持</strong></td>
+        <td>DFRobot 中文 Wiki 第 8 章整章是 micro:bit（Mind+ + MakeCode 人脸例程）；扩展可搜 <code>huskylens</code> 或 <code>https://github.com/DFRobot/pxt-DFRobot_HuskyLens</code>。说明书写明可接 micro:bit。</td>
+        <td>通讯走 I2C（协议选 I2C/自动）。电流大（约 230–320 mA）：<strong>电源接 Super:bit 的 5V+GND</strong>（或模块 USB），不要只靠 I2C 口的 3.3V。SCL/SDA 接到板上 I2C 或排针 P19/P20。Gravity 线与亚博 PH2.0 线序可能不同，按名对接。别买成 HuskyLens 2（要另一套 <code>huskylensv2</code> 扩展）。接线与积木图见 <a href="HuskyLens认色停车.html">认色停车</a>。</td>
+      </tr>
+      <tr>
+        <td>YahboomCam WiFi 图传</td>
+        <td><strong>支持</strong></td>
+        <td>Building:bit SuperKit 官方课「WiFi 摄像头」；扩展 <code>https://github.com/yahboomtechnology/ESP32-wifi-Microbit</code> + SuperBitLibV2；本站已有课 19。</td>
+        <td>走板上单独的串口（TX、RX），不占超声波的 P9 P10，也不占摇杆的 P2 P1。练 FPV，不是自主认标志。</td>
+      </tr>
+      <tr>
+        <td>亚博 8 路巡线 YB-MX04</td>
+        <td><strong>不支持（本套件不买）</strong></td>
+        <td>官方例程只有 Arduino/STM32/MSPM0/树莓派，无 MakeCode；客服说明不能用于 micro:bit。</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="box note"><strong>多个 I2C</strong>Super:bit 板上有好几个 I2C 口，颜色与五路灰度地址一般不同，各插一个口即可。口不够再买被动分线；地址撞车才考虑 TCA9548A，入门先别买。</div>
+
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=小飞车避障.hex">超声波避障</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="../index.html">总目录</a>
+    <a class="card ghost" href="见光避障.html">上一课：见光避障</a>
+    <a class="card" href="下一辆车.html">下一课：拆开重拼</a>
+  </div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

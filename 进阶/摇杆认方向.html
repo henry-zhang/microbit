@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>20 摇杆认方向</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>20 摇杆认方向</h1>
+  <p>套装里的摇杆模块插到板上印着 P2 P1 的口。推动摇杆，点阵用箭头告诉你方向。这节课轮子先不转。这节课不用的感应器先拔掉。</p>
+</header>
+<main>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>今天只干这一件事</strong>向上推，点阵是向上的箭头；向下、向左、向右也对得上。松开后，点阵是小菱形。</div>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-摇杆认方向.hex">小飞车模拟器</a>。认方向的程序会自己装上，不用上传。左边 MakeCode 看积木，右边推摇杆看箭头。</div>
+  <div class="box warn"><strong>轮子不转时，先看口</strong>这节课不用的感应器先拔掉。如果后面轮子不动，先看插头在哪一口，不要只看模块还在不在车上。摇杆要在板上印着 P2 P1 的口。超声波如果还插着，看它是不是在 P9 P10。插错口时，结果不一定每次都一样。</div>
+  <div class="box note"><strong>名字有两个写法</strong>组装图和官方课写「摇杆」。MakeCode 积木上写作「遥杆」。是同一块模块。它不是总目录最后那课的「摇杆手柄」：手柄要第二块主板。</div>
+  <label class="check"><input type="checkbox" data-key="joy-have"><span><b>找到摇杆模块</b><small>蓝色小方座，顶上有一颗可推动、也能按下的黑帽子。套装传感器盒里有它。</small></span></label>
+
+  <h2>1. 摇杆插到 P2 P1</h2>
+  <p>开关先关掉。左轮还是 M1，右轮还是 M3。板上这一口印着 <code>P2</code> 和 <code>P1</code>。这节课只用摇杆。超声波如果还插着，先拔掉；以后要用时，再插回印着 P9 P10 的口，不要插到摇杆这一口。</p>
+  <ol class="steps">
+    <li>有配套四芯线，就插进扩展板上印着 <code>P2 P1</code> 的口，插到底。官方图上这一口的线是蓝线那一组。</li>
+    <li>如果是散线，按官方图对名字：模块 <code>GND→GND</code>、<code>Y→P2</code>、<code>X→P1</code>、<code>VCC→3.3V</code>。</li>
+    <li>模块可以先拿在手里。靠近接线端子的一边是「下」。向上推，就是离开端子那一边。</li>
+  </ol>
+  <figure class="example">
+    <img src="../范例/摇杆模块组装参考.jpg" alt="摇杆变色灯组装图，能认出蓝色摇杆模块">
+    <figcaption>组装图里摇杆变色灯的样子，用来认出模块。车上只要把线接到 P2 P1，不必重拼那盏灯。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/摇杆官方接线-P1P2.png" alt="官方接线图：摇杆 GND 到 GND，Y 到 P2，X 到 P1，VCC 到 3.3V">
+    <figcaption>官方「摇动摇杆」接线图。X 接 P1，Y 接 P2。板上这一口印着 P2 P1。积木里选 P1P2。插上以后留着。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/摇杆模块轴向.png" alt="摇杆模块 X 轴向右、Y 轴向上">
+    <figcaption>靠近接线端子的一边是 Y 轴的下方。向上推，Y 的数值变大。</figcaption>
+  </figure>
+  <div class="gate">
+    <strong>检查点：摇杆接到 P2 P1 了吗</strong>
+    <p class="go">看见了：插头在印着 P2 P1 的口。去装认方向程序。</p>
+    <p class="back">没看见：只接到印着 P2 P1 的口。散线就按 GND、Y、X、VCC 对名字。</p>
+  </div>
+
+  <h2>2. 装上摇杆认方向程序</h2>
+  <div class="box ok">
+    <strong>现成程序</strong>
+    <p><a class="hex" href="../程序/microbit-摇杆认方向.hex" download>下载 microbit-摇杆认方向.hex</a></p>
+    <p>拖进 MICROBIT 磁盘。拖进已经打开的 MakeCode，能看到：遥杆 P1P2 返回上、下、左、右时，分别显示北、南、西、东箭头；松开则显示小菱形。图上还有按 B 停下、按 A 重新开始；自己搭时按下面把这些积木补上。</p>
+  </div>
+  <figure class="example">
+    <img src="../范例/摇杆认方向-程序.png" alt="无限循环：遥杆上下左右显示对应箭头，松开显示小菱形">
+    <figcaption>遥杆在 SuperBitV2 观感类，引脚 P1P2。图左边按 B：将 stopped 设为 true，再显示叉。按 A 重置。循环最上面如果 stopped 为 true，就显示叉，不再跟着摇杆换箭头。扩展仍是 <code>https://github.com/YahboomTechnology/SuperBitLibV2</code>。</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>下载上面的 hex，拖进 MICROBIT 磁盘。</li>
+    <li>想自己搭：扩展加上以后，到「SuperBitV2 观感类」找「遥杆」，再到「基本」找「显示箭头」。</li>
+  </ol>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。现成程序拖进 MakeCode 后，也能对照这些积木。图上按 B 就是：将 stopped 设为 true，再显示叉。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。点左边蓝色的「基本」，放「显示图标」，选叉。这节课轮子先不转。如果轮子已经会转，再把 M1 和 M3 速度写成 0。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，显示叉，保持停下，不要继续原来的箭头动作。否则才按摇杆显示箭头。</li>
+  </ol>
+
+  <h2>3. 推动摇杆，看箭头</h2>
+  <ol class="steps">
+    <li>打开开关。先不要推，点阵应是小菱形。</li>
+    <li>向上推：箭头朝上。向下推：箭头朝下。</li>
+    <li>向左推：箭头朝左。向右推：箭头朝右。</li>
+    <li>松开：又回到小菱形。轮子这节课不要转。</li>
+  </ol>
+  <div class="box warn"><strong>方向反了</strong>先看模块是不是拿反了：端子一边朝自己时，离开端子是上。仍反，就对调程序里的上和下、左和右，先不要改接线。</div>
+  <div class="gate">
+    <strong>检查点：四个方向的箭头都对，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：四个方向的箭头都对。按右边的 B，点阵变成叉，箭头不再跟着摇杆变。按左边的 A，程序从头再跑。关掉开关。下一步 <a href="摇杆开车.html">21 摇杆开车</a>。</p>
+    <p class="back">没看见：一直是小菱形，先核插头在 P2 P1，积木选 P1P2，再核线序。箭头和手推的方向反了，把模块转正再试。</p>
+  </div>
+
+  <h2>同车小改（由易到难）</h2>
+  <ol class="steps">
+    <li><strong>易：</strong>松开时改成显示叉，推动时仍显示箭头。</li>
+    <li><strong>中：</strong>自己加一块「当按钮 A+B 同时按下」，滚动显示提示字：上、下、左、右。单独按 A 仍然是重新开始。</li>
+    <li><strong>难：</strong>只有向上时点亮扩展板上的灯，松开就灭。灯的积木在 Neopixel 或 RGB 相关分类里。</li>
+  </ol>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-摇杆认方向.hex">摇杆认方向</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="../index.html">总目录</a>
+    <a class="card ghost" href="红绿信号.html">上一课：红绿信号</a>
+    <a class="card" href="摇杆开车.html">下一课：摇杆开车</a>
+  </div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

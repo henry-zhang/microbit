@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>14 见光避障</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>14 见光避障</h1>
+  <p>同一辆小飞车：光敏留在 P3 P0，超声波留在 P9 P10。太暗先停；够亮时，前面近了就右转，空着就直行。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-见光避障.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>接在超声波后面</strong>先做完 <a href="天黑开车灯.html">05</a> / <a href="见光才走.html">06</a> 和 <a href="小飞车避障.html">13 超声波避障</a>，确认两个传感器都会单独反应，再换这份组合程序。</div>
+  <div class="box warn"><strong>速度用 100</strong>和避障课一样。打开开关前车拿在手里。</div>
+
+  <h2>1. 两个传感器都插好</h2>
+  <ul>
+    <li>左轮 M1，右轮 M3，黑线靠近电池。</li>
+    <li>光敏在 <code>P3 P0</code>，感光头朝上或朝前上方。积木选 P0P3。</li>
+    <li>超声波在 <code>P9 P10</code>，两个圆朝前（组装图 151～156 页）。积木选 P10P9。</li>
+    <li>电位器、摇杆、红外这节课不用，先拔掉。轮子不转时，看超声波和光敏插在哪一口。</li>
+  </ul>
+  <figure class="example">
+    <img src="../范例/见光避障-接线.png" alt="光敏 P3 P0 与超声波 P9 P10 同时接线">
+    <figcaption>光敏和超声波各插各的口。这节课不用的感应器先拔掉。</figcaption>
+  </figure>
+  <div class="gate">
+    <strong>检查点：光敏 P3 P0、超声波 P9 P10 都在吗</strong>
+    <p class="go">看见了：去装见光避障程序。</p>
+    <p class="back">没看见：回到 <a href="天黑开车灯.html">05</a> 和 <a href="小飞车避障.html">13</a> 把口插对。</p>
+  </div>
+
+  <h2>2. 装上见光避障程序</h2>
+  <div class="box ok">
+    <strong>现成程序</strong>
+    <p><a class="hex" href="../程序/microbit-见光避障.hex" download>下载 microbit-见光避障.hex</a></p>
+    <p>拖进 MICROBIT 磁盘。拖进 MakeCode，能看到：光敏 &lt; 800 则停；否则超声波 &lt; 10 则右转；否则直行。按 B 两轮停，按 A 重新开始。</p>
+  </div>
+  <figure class="example">
+    <img src="../范例/见光避障-程序.png" alt="光敏与超声波组合判断的积木结构">
+    <figcaption>光敏在模拟类 P0P3，超声波在数字类 P10P9。扩展仍是 SuperBitLibV2。</figcaption>
+  </figure>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。现成程序拖进 MakeCode 后，也能对照这些积木。图上按 B 就是：将 stopped 设为 true，两轮速度写成 0，再显示叉。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续原来的见光避障动作。否则才按光敏和超声波判断。</li>
+  </ol>
+
+  <h2>3. 先架空，再轻轻试车</h2>
+  <ol class="steps">
+    <li>车拿在手里，打开开关。</li>
+    <li>对着灯或窗户：笑脸，两轮同向转。</li>
+    <li>手挡超声波：疑惑脸，右轮停、左轮转（右转）。</li>
+    <li>再挡住光敏：睡着，两轮都停。</li>
+    <li>架空看对了，放到空地用一本书当障碍。教室太亮或太暗，可改 800。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：暗了停、近了转、空了走，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：暗了停、近了转、空了走。按右边的 B，两轮停，点阵是叉。按左边的 A，程序从头再跑。关掉开关。下一步 <a href="灰度循迹.html">15 灰度循迹</a>。</p>
+    <p class="back">没看见：分开再试一次光敏课和避障课。口别插反。</p>
+  </div>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-见光避障.hex">见光避障</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="../index.html">总目录</a>
+    <a class="card ghost" href="小飞车避障.html">上一课：超声波避障</a>
+    <a class="card" href="灰度循迹.html">下一课：灰度循迹</a>
+  </div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

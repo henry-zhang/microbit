@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>电量检查和充电</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <a href="index.html">课前准备列表</a>
+  <h1>电量检查和充电</h1>
+</header>
+<main>
+  <p>插着电脑时主板也会亮，那是电脑在供电，<strong>不代表电池有电</strong>。小车拔掉线之后靠电池跑。按顺序做，做完一步再做下一步。</p>
+  <p>还没认过零件的，先看 <a href="常规准备.html">常规准备</a>。</p>
+
+  <h2>第 1 步：装电池</h2>
+  <figure class="example">
+    <img src="../范例/充电装电池.png" alt="电池正极对准座子上的加号，负极对准弹簧">
+    <figcaption>照着图装。电池上印 + 的一头，对准座子上箭头指的 +。另一头进弹簧。</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>扩展板电源开关拨到关闭。</li>
+    <li>看电池座上印的 + 和 −，对照上面这张图。</li>
+    <li>电池印有 + 的一头，对准座子上的 +，轻轻推进去，另一头卡进弹簧。</li>
+    <li>装好后电池不要晃。如果特别松，拿出来重新对正负极，不要用胶带硬粘。</li>
+  </ol>
+  <div class="box warn"><strong>装不进去就停</strong>对不齐不要硬按，也不要换一头试试。</div>
+
+  <h2>第 2 步：检查有没有电</h2>
+  <ol class="steps">
+    <li>USB <strong>不要</strong>插在主板上。这一步是在测电池。</li>
+    <li>micro:bit 已经插进扩展板。</li>
+    <li>把电源开关拨到打开。</li>
+    <li>看主板正面的 25 盏灯，对照下表。</li>
+    <li>看完把开关关掉。</li>
+  </ol>
+  <div class="table-scroll">
+<table>
+    <tr><th>你看到的</th><th>说明</th><th>接着做什么</th></tr>
+    <tr><td>灯亮了，图案稳定，没有自己反复重启</td><td>电池有电</td><td>关掉开关，可以上课</td></tr>
+    <tr><td>完全不亮</td><td>开关没开、电池没装到位，或电池没电</td><td>先关开关，检查正负极和是否卡紧。仍然不亮就去第 3 步</td></tr>
+    <tr><td>亮一下就灭，或亮了又马上重启</td><td>电量太低</td><td>关掉开关，去第 3 步</td></tr>
+    <tr><td>只有插着 USB 才亮，拔掉就灭</td><td>用的是电脑或充电器的电</td><td>拔掉 USB 再测一次。不亮就去第 3 步</td></tr>
+  </table>
+</div>
+
+  <h2>第 3 步：充电</h2>
+  <figure class="example">
+    <img src="../范例/充电装电池.png" alt="扩展板底部标着 Charging 的充电口">
+    <figcaption>充电口在扩展板底部，旁边写着 Charging。线插在这块板上，不插在 micro:bit 主板上。</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>电源开关先关掉。电池按正负极留在扩展板里。</li>
+    <li>USB 小的一头插进扩展板底部的充电口。另一头插电脑，或插标着 5V 的充电器。不要用写着 9V、12V 的快充口。</li>
+    <li>充电时指示灯是红色。充满后变成蓝色或绿色，对照下面的图。充满就拔线。</li>
+    <li>充电的时候不要开车，也不要一边充一边用。</li>
+    <li>拔掉线，再做一遍第 2 步。灯能稳定亮着，才算电量够用。</li>
+  </ol>
+  <figure class="example">
+    <img src="../范例/充电中和充满.png" alt="上面充电口亮红灯是充电中，下面亮蓝灯是充满">
+    <figcaption>上面红灯是正在充电。下面蓝灯是充满了。充满就拔线。</figcaption>
+  </figure>
+
+  <div class="box note"><strong>每次通电前的 10 秒</strong>开关关闭 → 电池不松 → 打开开关，灯稳定亮 → 再让轮子着地。下课把开关关掉，不要开着开关过夜。</div>
+  <div class="links">
+    <a class="card ghost" href="常规准备.html">返回常规准备</a>
+    <a class="card ghost" href="平板要装的App.html">平板要装的 App</a>
+  </div>
+</main>
+<script src="checklist.js"></script>
+</body>
+</html>

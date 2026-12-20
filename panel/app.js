@@ -53,9 +53,23 @@
     document.getElementById("dir-m1").textContent = dirText(m1);
     document.getElementById("dir-m3").textContent = dirText(m3);
     document.getElementById("rgb").style.background = state.rgb.on ? state.rgb.color : "#333";
-    document.getElementById("wheel-m1").style.transform = "rotate(" + angles.M1 + "deg)";
-    document.getElementById("wheel-m3").style.transform = "rotate(" + angles.M3 + "deg)";
+    placeTread("wheel-m1", angles.M1);
+    placeTread("wheel-m3", angles.M3);
     renderGray();
+  }
+
+  function placeTread(wheelId, angle) {
+    const wheel = document.getElementById(wheelId);
+    const marks = wheel.querySelectorAll(".mark");
+    const travel = Math.max(wheel.clientHeight - 16, 1);
+    const gap = travel / marks.length;
+    marks.forEach((mark, index) => {
+      // Top-down view: the wheel stays parallel to the car. Forward speed
+      // moves the visible tread toward the nose, reverse moves it toward the tail.
+      let y = (-angle + index * gap) % travel;
+      if (y < 0) y += travel;
+      mark.style.top = y + "px";
+    });
   }
 
   function renderGray() {
@@ -198,7 +212,16 @@
     const file = ev.target.files && ev.target.files[0];
     if (!file) return;
     try {
-      await runHexBuffer(await file.arrayBuffer(), file.name);
+      const buffer = await file.arrayBuffer();
+      await runHexBuffer(buffer, file.name);
+      if (window.parent !== window) {
+        const hexText = new TextDecoder("utf-8").decode(buffer);
+        window.parent.postMessage({
+          type: "xiaofeiche-upload",
+          name: file.name,
+          hexText,
+        }, location.origin);
+      }
     } catch (err) {
       showWarn((err && err.message) || String(err));
     }
@@ -248,8 +271,8 @@
     if (!lastTs) lastTs = ts;
     const dt = (ts - lastTs) / 1000;
     lastTs = ts;
-    angles.M1 += (state.motors.M1 || 0) * dt * 1.8;
-    angles.M3 += (state.motors.M3 || 0) * dt * 1.8;
+    angles.M1 += (state.motors.M1 || 0) * dt * 0.35;
+    angles.M3 += (state.motors.M3 || 0) * dt * 0.35;
     document.getElementById("wheel-m1").dataset.angle = String(Math.round(angles.M1));
     document.getElementById("wheel-m3").dataset.angle = String(Math.round(angles.M3));
     render();
@@ -276,5 +299,36 @@
     }
   }, 30);
 
-  window.__carPanel = { loadHexUrl, runHexBuffer, sensors, state };
+  window.__carPanel = { loadHexUrl, runHexBuffer, runSource, sensors, state };
+
+  const params = new URLSearchParams(location.search);
+  const embedMode = params.get("embed") === "1";
+  if (embedMode) {
+    document.body.classList.add("embed");
+    const intro = document.querySelector("header p");
+    if (intro) intro.textContent = "课上的程序会自己装上，不用上传。这里看轮子、超声波和传感器。车默认架空。";
+  } else {
+    const requested = (params.get("hex") || "程序/microbit-驱动电机.hex").replace(/^\/+/, "");
+    const safe = requested.startsWith("程序/") && requested.endsWith(".hex") && !requested.includes("..");
+    const hexPath = "../" + (safe ? requested : "程序/microbit-驱动电机.hex");
+    const title = hexPath.split("/").pop();
+    loadHexUrl(hexPath, title);
+  }
+
+  window.addEventListener("message", async (ev) => {
+    if (ev.origin !== location.origin || ev.source !== window.parent) return;
+    const msg = ev.data;
+    if (!msg || msg.type !== "xiaofeiche-run" || typeof msg.source !== "string") return;
+    try {
+      await runSource(msg.source, msg.title || "MakeCode");
+    } catch (err) {
+      showWarn((err && err.message) || String(err));
+    }
+  });
+
+  if (window.parent !== window) {
+    const announce = () => window.parent.postMessage({ type: "xiaofeiche-panel-ready" }, location.origin);
+    announce();
+    setTimeout(announce, 400);
+  }
 })();

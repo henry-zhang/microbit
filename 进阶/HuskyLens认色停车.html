@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>18 HuskyLens 认色停车</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>18 HuskyLens 认色停车</h1>
+  <p>DFRobot 原版 SEN0305：镜头前出现已学的 ID1 色块就停车，否则慢速直行。不拆车，先架空再上地。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-HuskyLens认色停车.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>今天只干这一件事</strong>在 HuskyLens 上先学会一种颜色记成 ID1。镜头对准该色块：点阵叉、轮子停；拿开：点阵勾、两轮 80。</div>
+  <div class="box warn"><strong>电源用 5V</strong>确认不是 HuskyLens 2。电源接 Super:bit 的 5V+GND 或模块 USB，不要只靠 I2C 口的 3.3V。兼容说明见 <a href="教室赛道.html#parts-husky">教室赛道</a>。</div>
+  <div class="box note"><strong>要加两个扩展</strong>SuperBitLibV2，再加 <code>https://github.com/DFRobot/pxt-DFRobot_HuskyLens</code>（搜 huskylens）。现成 hex 里已经带上了。</div>
+  <label class="check"><input type="checkbox" data-key="husky-have"><span><b>到手的是 SEN0305 原版</b><small>正面有屏幕和两个拨轮/按键。包装或丝印不要写 HuskyLens 2。</small></span></label>
+
+  <h2>1. 接线：5V 供电 + I2C 数据</h2>
+  <p>开关先关掉。左轮 M1，右轮 M3。电流大约 230～320 mA，<strong>电源接 Super:bit 的 5V 和 GND</strong>（或给模块插 USB），SCL/SDA 再接到板上 I2C 或排针 P19/P20。</p>
+  <ol class="steps">
+    <li>模块协议拨到 <strong>I2C</strong>（或自动）。</li>
+    <li>Gravity 线与亚博 PH2.0 线序可能不同：按名称对接 <code>5V/VCC</code>、<code>GND</code>、<code>SCL</code>、<code>SDA</code>。不要整条硬插进 3.3V 的 I2C 四针口当电源。</li>
+    <li>镜头朝前或略朝下，不要被积木挡住。颜色 / 五路灰度可插其它 I2C 口。</li>
+  </ol>
+  <figure class="example">
+    <img src="../范例/HuskyLens接Superbit.png" alt="HuskyLens 电源接 5V+GND，数据 T/R 接 SDA/SCL">
+    <figcaption>本车接法：电源走 5V；I2C 模式下模块丝印 T=SDA、R=SCL。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/HuskyLens官方接线-microbit.png" alt="DFRobot 官方：micro:bit P19/P20 接 HuskyLens，USB 外接供电">
+    <figcaption>DFRobot Wiki 官方示意：P19=SCL、P20=SDA，并强调 USB/外接供电。Super:bit 上把同名脚接到板上 5V、GND、SCL、SDA 即可。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/HuskyLens接口说明.png" alt="HuskyLens 正反面：屏幕、学习键、UART/I2C 口、USB 供电口">
+    <figcaption>接口与按键：背面 4 针是 UART/I2C；旁边 USB 口可供电或升级固件。</figcaption>
+  </figure>
+  <div class="gate">
+    <strong>检查点：模块能亮屏，且 5V 不是只靠 3.3V I2C 口吗</strong>
+    <p class="go">看见了：先在屏幕上学颜色，再装程序。</p>
+    <p class="back">没看见：查 5V+GND。屏不亮或乱码，多半是供电不足。</p>
+  </div>
+
+  <h2>2. 在屏幕上把目标学成 ID1</h2>
+  <ol class="steps">
+    <li>拨功能键，顶栏选到 <strong>Color recognition（颜色识别）</strong>。</li>
+    <li>十字对准色块，按学习键，学成后屏幕上该框应标 <strong>ID1</strong>。</li>
+    <li>灯光变化会影响识别。教室里尽量固定灯光，色块要够大、够纯。</li>
+  </ol>
+  <div class="box note"><strong>和盒内颜色模块的差别</strong>盒内颜色模块认 RGB 数值；HuskyLens 是镜头里的色块 ID。本课用 HuskyLens，不占用盒内颜色课的接线经验，两套可同车。</div>
+
+  <h2>3. 装上认色停车程序</h2>
+  <div class="box ok">
+    <strong>现成程序</strong>
+    <p><a class="hex" href="../程序/microbit-HuskyLens认色停车.hex" download>下载 microbit-HuskyLens认色停车.hex</a></p>
+    <p>拖进 MICROBIT 磁盘。拖进 MakeCode，能看到：开机 <code>initI2c</code> 并切到颜色识别；无限循环里先 <code>request</code>；若 ID1 色块出现在画面上则停车，否则两轮 80。</p>
+  </div>
+  <figure class="example">
+    <img src="../范例/HuskyLens认色停车-程序.png" alt="开机初始化颜色识别，循环里见 ID1 则停车否则慢行">
+    <figcaption>本课逻辑。算法选「颜色识别」；官方人脸例程结构相同，只是算法和判断目标不同。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/HuskyLens积木分类.png" alt="MakeCode 中 HuskyLens 扩展积木：初始化、切换算法、请求数据、判断方框">
+    <figcaption>MakeCode 扩展里的橙色积木（搜 huskylens）。先初始化 I2C，再切换算法，循环里必须先「请求一次数据」。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/HuskyLens官方积木例.png" alt="DFRobot 官方 MakeCode 例：初始化、请求、判断 ID1 方框">
+    <figcaption>Wiki 官方积木例（人脸）。本课改成颜色识别 + 电机停车，搭法一样。</figcaption>
+  </figure>
+  <div class="box note"><strong>积木对应</strong>HuskyLens 积木在 HuskyLens 分类；电机在 SuperBitV2，口是 M1 / M3。速度先用 80。</div>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。看见 ID1 会停，按右边的 B 也要能停。现成程序拖进 MakeCode 后，也能对照这些积木。图上按 B 就是：将 stopped 设为 true，两轮速度写成 0，再显示叉。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里已经有初始化。在它旁边再放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续原来的认色停车动作。否则才按 HuskyLens 决定停或走。</li>
+  </ol>
+
+  <h2>4. 先架空，用色块试</h2>
+  <ol class="steps">
+    <li>车拿在手里，打开开关。点阵先有笑脸。</li>
+    <li>镜头对着空处或其它颜色：点阵勾，两轮慢转。</li>
+    <li>把已学成 ID1 的色块拿到镜头前：点阵叉，轮子停。</li>
+    <li>架空看对了，再放到空地。看完关掉开关。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：ID1 色块出现会停，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：ID1 色块出现会停。按右边的 B，两轮停，点阵是叉。按左边的 A，程序从头再跑。关掉开关。回 <a href="教室赛道.html">16 教室赛道</a> 练自主项。</p>
+    <p class="back">没看见：确认屏上算法是颜色识别且目标是 ID1。供电改回 5V。仍不对，在 MakeCode 里把判断的 ID 改成屏上显示的那个数字再下载。</p>
+  </div>
+
+  <h2>同车小改（由易到难）</h2>
+  <ol class="steps">
+    <li><strong>易：</strong>改成认 ID2 停车（先在屏幕上再学一种颜色）。</li>
+    <li><strong>中：</strong>算法改成标签识别，对准打印的标签再停。</li>
+    <li><strong>难：</strong>读出色块中心 X，偏左就左转、偏右就右转，做简易追踪。</li>
+  </ol>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-HuskyLens认色停车.hex">HuskyLens 认色停车</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="../index.html">总目录</a>
+    <a class="card ghost" href="灰度循迹.html">上一课：灰度循迹</a>
+    <a class="card" href="教室赛道.html">教室赛道</a>
+  </div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

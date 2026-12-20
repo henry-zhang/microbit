@@ -17,3 +17,7 @@ id_ed25519*
 *.log
 .cursor/
 .codex/
+
+# Local car-pxt build output
+car-pxt/built/
+car-pxt/projects/

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>03 遥控开走 · 小飞车从 0 到 1</title>
+<link rel="stylesheet" href="公共/common.css">
+</head>
+<body>
+<header>
+  <a href="index.html">总目录</a>
+  <h1>03 遥控开走</h1>
+  <p>约 70 分钟 · 能从起点开到终点就可以收</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="car/lesson.html?hex=小飞车.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+
+      <div class="box tip"><strong>今天的顺序</strong>先把两个轮子架空看完，再装上遥控程序，用平板开走。车放到地上，只发生在方向键这一步。</div>
+      <h3>1. 两个轮子先架空看</h3>
+      <p>左轮仍接 M1，右轮接 M3，黑线靠近电池。在上一课的循环里，每次用两块「直流电机」，一块选 M1，一块选 M3。</p>
+      <div class="box warn"><strong>图上的彩灯先不拖</strong>只搭橙色的电机积木，和它下面的暂停。彩色灯的积木跳过。车一直架空。这个程序会自己换前进、后退、转弯，不要放到地上。</div>
+      <figure class="example">
+        <img src="范例/两轮前进.png" alt="直流电机 M1 和 M3 的速度都是 255，暂停 500 毫秒">
+        <figcaption>前进：两块都是 255，暂停照图上的 500 毫秒。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/两轮后退.png" alt="直流电机 M1 和 M3 的速度都是 -255">
+        <figcaption>后退：两块都是 -255。上面的彩灯跳过。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/两轮左旋.png" alt="M1 速度 -255，M3 速度 255，暂停 1000 毫秒">
+        <figcaption>左旋：M1 是 -255，M3 是 255，暂停 1000 毫秒。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/两轮右旋.png" alt="M1 速度 255，M3 速度 -255，暂停 1000 毫秒">
+        <figcaption>右旋：M1 是 255，M3 是 -255。彩灯仍然跳过。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>车架空。在「无限循环」里按四张图的顺序搭：前进、后退、左旋、右旋。每段下面的暂停用图上的毫秒数。</li>
+        <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>，不要写成 STOP。上一课如果已经建过，这一课接着用。「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+        <li>点左边「输入」，旁边放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到这块红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。再放「当按钮 A 被按下时」：里面放「重置」。「重置」在「高级」里的「控制」。</li>
+        <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。条件放 stopped：stopped 为 true 时，M1 和 M3 速度都写成 0，保持停下，不要继续原来的动作；否则才做前进、后退、左旋、右旋。每次暂停后，如果已经停了，就先不要继续转。</li>
+        <li>下载方式和上一课一样：点「下载」，再点 Download as File（下载为文件），把文件拖进 MICROBIT 磁盘。</li>
+        <li>打开开关。两只轮子都会转，并按前进、后退、左旋、右旋轮流换。</li>
+        <li>按右边的 B：两轮停下，点阵是叉。按左边的 A：程序从头再跑，轮子再换动作。看完按 B，再关掉开关。</li>
+      </ol>
+      <div class="gate">
+        <strong>检查点：两只轮子都会换着转，B 能停、A 能重来吗</strong>
+        <p class="go">看见了：架空时两只轮子都会转，并轮流换动作。按右边的 B，两轮停，点阵是叉。按左边的 A，轮子再换动作。关掉开关，去装遥控程序。</p>
+        <p class="back">没看见：只有一只转，或一直转圈。回到 <a href="02-拼车单轮.html">02 拼车单轮</a> 的接线。轮子会换，但按 B 不停，回到第 1 步把 B 和 A 补上。车已经放到地上，就先拿起来架空。先不要装小飞车.hex。</p>
+      </div>
+      <h3>2. 装上遥控程序</h3>
+      <p>自己写的程序会让车一直换动作。开车要用下面这份完整程序，它才会听平板的方向键。</p>
+      <div class="box ok">
+        <strong>完整遥控程序</strong>
+        <p><a class="hex" href="程序/小飞车.hex" download>下载 小飞车.hex</a></p>
+        <p>把文件拖进 MICROBIT 磁盘。装好之后，还没连上平板时，点阵显示 S。</p>
+        <p>想看里面的积木：先打开 MakeCode，再把同一个文件拖进页面。能看到开机显示 S，连上蓝牙变成笑脸。方向键让左轮 M1、右轮 M3 变成下一节表格里的五种速度。按 B 两轮停并显示叉，按 A 程序重新开始。文件里还有彩灯积木，这节课跳过。</p>
+        <p>自己在 MakeCode 里搭、或打开后没看见停下积木时，按下面补上。变量名字是 <code>stopped</code>，不是 STOP。</p>
+      </div>
+      <ol class="steps">
+        <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+        <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+        <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点「基本」，放「显示图标」，选叉。</li>
+        <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+        <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续听方向键开车。</li>
+      </ol>
+      <figure class="example">
+        <img src="范例/电脑里的MICROBIT磁盘.png" alt="把 hex 文件拖进 MICROBIT 磁盘">
+        <figcaption>看到这个磁盘后，把刚下载的小飞车.hex 拖进去。磁盘弹出再出现，就是装好了。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>micro:bit 用 USB 连上电脑，出现 MICROBIT 磁盘。</li>
+        <li>点上面的 <a href="程序/小飞车.hex" download>小飞车.hex</a>，把下载的文件拖进这个磁盘。</li>
+        <li>等灯闪完。拔掉 USB 前，确认电池已经装好，开关先关着。</li>
+      </ol>
+      <div class="gate">
+        <strong>检查点：点阵是不是 S</strong>
+        <p class="go">看见了：打开开关后点阵是 S，轮子先不动。去连接平板。</p>
+        <p class="back">没看见：还是爱心，或轮子自己转。遥控程序没装进去，再把小飞车.hex 拖进 MICROBIT 磁盘。先不要打开 Yahboom。</p>
+      </div>
+      <h3>3. 看点阵，再在 App 里连接</h3>
+      <figure class="example">
+        <img src="范例/蓝牙显示S.png" alt="点阵显示字母 S">
+        <figcaption>打开电源后，如果还没连上，点阵是这个 S。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/允许定位.png" alt="手机询问是否允许 App 获取位置信息">
+        <figcaption>打开 Yahboom 后如果问定位，点允许。这是为了搜索蓝牙。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/搜索蓝牙.png" alt="App 上方蓝色按钮 Search Bluetooth devices">
+        <figcaption>平板靠近小车等一会儿会自动连上。没有连上，就点 Search Bluetooth devices。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/笑脸和哭脸.png" alt="左边点阵是笑脸，右边点阵是哭脸">
+        <figcaption>连上是左边的笑脸。断开变成右边的哭脸。</figcaption>
+      </figure>
+      <p>详细步骤在 <a href="公共/蓝牙配对.html">蓝牙配对和常见问题</a>。还没装 Yahboom 的，先看 <a href="公共/平板要装的App.html">平板要装的 App</a>。</p>
+      <div class="gate">
+        <strong>检查点：点阵变成笑脸了吗</strong>
+        <p class="go">看见了：点阵是笑脸。把车拿在手里，点一次前进，看轮子转向，再放到地上。</p>
+        <p class="back">没看见：还是 S，或变成哭脸。打开 <a href="公共/蓝牙配对.html">蓝牙配对和常见问题</a>。先不要把车放到地上，也不要做三关。</p>
+      </div>
+      <h3>4. 用方向键把车开到地上</h3>
+      <p>方向键就是你已经搭过的五种电机状态。左轮是 M1，右轮是 M3。RGB Lights 和 Mode 这两页不用做。</p>
+      <div class="table-scroll">
+<table>
+        <tr><th>按键</th><th>左轮 M1</th><th>右轮 M3</th></tr>
+        <tr><td>前进</td><td>255</td><td>255</td></tr>
+        <tr><td>后退</td><td>-255</td><td>-255</td></tr>
+        <tr><td>左旋</td><td>-255</td><td>255</td></tr>
+        <tr><td>右旋</td><td>255</td><td>-255</td></tr>
+        <tr><td>停止</td><td>0</td><td>0</td></tr>
+      </table>
+</div>
+      <figure class="example">
+        <img src="范例/方向键和钢琴.png" alt="App 左边是前进、后退、左旋、右旋，右边是钢琴键">
+        <figcaption>点阵变成笑脸之后，先把车拿在手里点一次前进，看轮子转向，再放到地上。钢琴键可以点一下试试。上面的 RGB Lights 和 Mode 跳过。车要停，按右边的 B；要重新开始，按左边的 A。</figcaption>
+      </figure>
+      <h3>5. 三关小任务</h3>
+      <p>找一块空地，用胶带贴一个起点和一个 1 米外的终点。三关都用平板上的方向键完成。</p>
+      <ol class="steps">
+        <li><b>直走。</b>从起点开到终点。撞了就停，倒回起点再来。</li>
+        <li><b>倒车入库。</b>把「车库」设在起点后面。先前进，再倒退停进车库，最后按停止。</li>
+        <li><b>绕开一本书。</b>路中间放一本厚书。用左旋、右旋绕过去，不要推书。</li>
+      </ol>
+      <div class="gate">
+        <strong>检查点：能从起点开到终点，B 能停、A 能重来吗</strong>
+        <p class="go">看见了：三关都做到了。按右边的 B，车停，点阵是叉。按左边的 A，点阵回到 S，再连上平板还能开。打开总目录，去选改装课。</p>
+        <p class="back">没看见：车往后跑或只会转圈，回到 <a href="02-拼车单轮.html">02 拼车单轮</a>，看两根黑线是不是都靠电池。点阵不是笑脸，回到「点阵变成笑脸了吗」。车会开，但按 B 不停，或按 A 不回到 S，把小飞车.hex 再拖进磁盘一次。先不要换新课题。</p>
+      </div>
+      <div class="box note"><strong>可以告诉别人的三句话</strong>左轮接 M1，右轮接 M3，黑线靠电池。两个轮子同向转是走直线，反向转是转弯。停止时两个电机的速度是 0。</div>
+      <h3>小测验</h3>
+      <form class="quiz" id="quiz">
+        <p>1. 右轮应该插在哪个口？</p>
+        <label><input type="radio" name="q1" value="a"> M1</label>
+        <label><input type="radio" name="q1" value="b"> M3</label>
+        <label><input type="radio" name="q1" value="c"> USB 口</label>
+        <p>2. 想让车停住，两个电机的速度应该是？</p>
+        <label><input type="radio" name="q2" value="a"> 255 和 255</label>
+        <label><input type="radio" name="q2" value="b"> 0 和 0</label>
+        <label><input type="radio" name="q2" value="c"> 只关手机，电机可以一直转</label>
+        <p>3. 蓝牙还没连上时，点阵显示什么？</p>
+        <label><input type="radio" name="q3" value="a"> S</label>
+        <label><input type="radio" name="q3" value="b"> 笑脸</label>
+        <label><input type="radio" name="q3" value="c"> 爱心</label>
+        <p><button class="btn" type="button" id="check">看对错</button></p>
+        <p id="quizOut"></p>
+      </form>
+      <h3>接下来可以学什么</h3>
+      <p>小飞车能用平板开走之后，按总目录继续改装。完整课表在 <a href="index.html">总目录</a>。</p>
+      <div class="table-scroll">
+<table>
+        <tr><th>序号</th><th>课</th><th>要动什么</th></tr>
+        <tr><td>04</td><td><a href="进阶/街舞达人.html">街舞达人</a></td><td>积木不拆。跳线帽接到 P0 和 Buzzer。换程序。</td></tr>
+        <tr><td>05</td><td><a href="进阶/天黑开车灯.html">天黑开车灯</a></td><td>光敏插 P3 P0。偏暗亮灯，够亮灭灯。以后留着。</td></tr>
+        <tr><td>06</td><td><a href="进阶/见光才走.html">见光才走</a></td><td>够亮慢行，挡住就停。速度 100。</td></tr>
+        <tr><td>07</td><td><a href="进阶/点阵指北.html">点阵指北</a></td><td>主板自带指南针。校准后点阵箭头指方向。</td></tr>
+        <tr><td>08</td><td><a href="进阶/电位器调速.html">电位器调速</a></td><td>电位器插 P6 P4。光敏留着。拧旋钮调快慢，上限 100。</td></tr>
+        <tr><td>09</td><td><a href="进阶/红外挡停.html">红外挡停</a></td><td>红外插 P11 P5。挡住停车，拿开慢行。别的模块留着。</td></tr>
+        <tr><td>10</td><td><a href="进阶/颜色认停.html">颜色认停</a></td><td>颜色接 I2C。红卡贴近就停。</td></tr>
+        <tr><td>11</td><td><a href="进阶/红绿信号.html">红绿信号</a></td><td>红停绿行。练比赛里的信号灯判断。</td></tr>
+        <tr><td>20</td><td><a href="进阶/摇杆认方向.html">摇杆认方向</a></td><td>摇杆插 P2 P1。推动时点阵箭头跟着变。以后留着。</td></tr>
+        <tr><td>21</td><td><a href="进阶/摇杆开车.html">摇杆开车</a></td><td>同一块摇杆开车。松开就停。速度 100。</td></tr>
+        <tr><td>13</td><td><a href="进阶/小飞车避障.html">超声波避障</a></td><td>车头按组装图 151 到 156 页改一下。超声波插 P9 P10，摇杆留着。</td></tr>
+        <tr><td>14</td><td><a href="进阶/见光避障.html">见光避障</a></td><td>光敏 P3 P0 + 超声波 P9 P10：暗停，近转，空走。</td></tr>
+        <tr><td>15</td><td><a href="进阶/灰度循迹.html">灰度循迹开车</a></td><td>五路灰度接 I2C，沿黑胶带走。</td></tr>
+        <tr><td>16</td><td><a href="进阶/教室赛道.html">教室赛道</a></td><td>胶带赛道校内训练。发令后全自主。</td></tr>
+        <tr><td>17</td><td><a href="进阶/下一辆车.html">铁甲圣手等</a></td><td>拆开重拼。盒内改装做完再来。</td></tr>
+        <tr><td>18</td><td><a href="进阶/HuskyLens认色停车.html">HuskyLens 认色停车</a></td><td>SEN0305，见 ID1 色块停车。</td></tr>
+        <tr><td>19</td><td><a href="进阶/摄像头.html">WiFi 摄像头</a></td><td>另购图传，练第一视角。</td></tr>
+        <tr><td>12</td><td><a href="进阶/手柄遥控.html">手柄遥控</a></td><td>第二块主板 + 摇杆手柄。</td></tr>
+      </table>
+</div>
+      <p>完整课表在 <a href="index.html">总目录</a>。</p>
+    
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="car/lesson.html?hex=小飞车.hex">遥控开走</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="index.html">总目录</a>
+    <a class="card ghost" href="02-拼车单轮.html">上一课</a>
+    <a class="card" href="进阶/街舞达人.html">下一课：改装街舞达人</a>
+  </div>
+</main>
+<script src="公共/checklist.js"></script>
+
+<script>
+(function () {
+  const check = document.getElementById("check");
+  if (!check) return;
+  check.onclick = function () {
+    const ans = { q1: "b", q2: "b", q3: "a" };
+    let n = 0;
+    Object.keys(ans).forEach(function (k) {
+      const el = document.querySelector('input[name="' + k + '"]:checked');
+      if (el && el.value === ans[k]) n++;
+    });
+    const out = document.getElementById("quizOut");
+    out.innerHTML = n === 3
+      ? "三题都对。这门课你做完了。可以去总目录里选改装课。"
+      : "对了 " + n + " 题。再看 <a href=\"02-拼车单轮.html\">02</a> 的接线，和本课里的 S、笑脸，然后重选。";
+  };
+})();
+</script>
+
+</body>
+</html>

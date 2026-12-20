@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>10 颜色认停</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>10 颜色认停</h1>
+  <p>颜色模块接在 I2C。贴近红色就停车，拿开红色就慢速直行。不拆车，先架空再上地。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-颜色认停.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>今天只干这一件事</strong>拿一张红色卡纸（或红色积木）贴近检测面：点阵叉、轮子停；拿开：点阵勾、两轮 100。</div>
+  <div class="box note"><strong>要加两个扩展</strong>除了 SuperBitLibV2，还要加颜色扩展 <code>https://github.com/YahboomTechnology/module_world_color</code>。现成 hex 里已经带上了。</div>
+  <label class="check"><input type="checkbox" data-key="color-have"><span><b>找到颜色识别模块</b><small>小板上有检测窗口。套装传感器里有它。</small></span></label>
+
+  <h2>1. 颜色模块插到 I2C</h2>
+  <p>开关先关掉。左轮 M1，右轮 M3。颜色模块插头插进扩展板上印着 <code>I2C</code>（SDA、SCL）的口。检测面朝下看地板，或朝前看卡片，不要被积木挡住。</p>
+  <figure class="example">
+    <img src="../范例/颜色接I2C.png" alt="颜色模块插在扩展板 I2C 口">
+    <figcaption>颜色插 I2C，不占传感器口。光敏、电位器、红外可以继续留着。</figcaption>
+  </figure>
+  <div class="gate">
+    <strong>检查点：颜色模块在 I2C 吗</strong>
+    <p class="go">看见了：去装颜色认停程序。</p>
+    <p class="back">没看见：只插印着 I2C 的口。</p>
+  </div>
+
+  <h2>2. 装上颜色认停程序</h2>
+  <div class="box ok">
+    <strong>现成程序</strong>
+    <p><a class="hex" href="../程序/microbit-颜色认停.hex" download>下载 microbit-颜色认停.hex</a></p>
+    <p>拖进 MICROBIT 磁盘。拖进 MakeCode，能看到：读 R/G/B；当红色最大且够大时两轮 0，否则两轮 100。</p>
+  </div>
+  <figure class="example">
+    <img src="../范例/颜色认停-程序.png" alt="无限循环：识别到红色就停车，否则慢行">
+    <figcaption>颜色积木在 Module_World_Color。电机在 SuperBitV2。速度先用 100。</figcaption>
+  </figure>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。红卡会停，按右边的 B 也要能停。现成程序拖进 MakeCode 后，也能对照这些积木。图上按 B 就是：将 stopped 设为 true，两轮速度写成 0，再显示叉。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续原来的认色动作。否则才按颜色决定停或走。</li>
+  </ol>
+
+  <h2>3. 先架空，用红卡试</h2>
+  <ol class="steps">
+    <li>车拿在手里，打开开关。</li>
+    <li>检测面朝向空处或桌面：点阵勾，两轮慢转。</li>
+    <li>红卡贴近检测面：点阵叉，轮子停。</li>
+    <li>教室灯光会影响数值。一直不停，就把程序里的 100 改小一点再下载。</li>
+    <li>架空看对了，再放到空地。看完关掉开关。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：红卡贴近会停，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：红卡贴近会停。按右边的 B，两轮停，点阵是叉。按左边的 A，程序从头再跑。关掉开关。下一步 <a href="红绿信号.html">11 红绿信号</a>。</p>
+    <p class="back">没看见：确认 I2C。换一张更红的纸。仍不对，改门槛数字 100。</p>
+  </div>
+
+  <h2>同车小改（由易到难）</h2>
+  <ol class="steps">
+    <li><strong>易：</strong>自己加一块「当按钮 A+B 同时按下」，滚动显示当前 R 数值，方便调门槛。单独按 A 仍然是重新开始。</li>
+    <li><strong>中：</strong>改成认绿色停车（G 最大且够大）。</li>
+    <li><strong>难：</strong>做成完整红绿信号：见 <a href="红绿信号.html">11 红绿信号</a>。</li>
+  </ol>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-颜色认停.hex">颜色认停</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="../index.html">总目录</a>
+    <a class="card ghost" href="红外挡停.html">上一课：红外挡停</a>
+    <a class="card" href="红绿信号.html">下一课：红绿信号</a>
+  </div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

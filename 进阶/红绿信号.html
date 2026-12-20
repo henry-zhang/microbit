@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>11 红绿信号</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>11 红绿信号</h1>
+  <p>还是颜色模块接 I2C。红卡贴近就停车，绿卡贴近就慢行。用来练比赛里常见的「红灯停、绿灯行」。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-红绿信号.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>接在颜色认停后面</strong>先做完 <a href="颜色认停.html">10 颜色认停</a>，确认红卡能停，再换这份红绿两色程序。</div>
+  <div class="box note"><strong>这不是正式赛的灯箱</strong>中小学智能车任务赛常有红绿灯。正式国赛「驾驭未来」智能车往往要求 Arduino 板。这里用红绿卡纸练同样的判断：认色 → 停车或前进。</div>
+  <label class="check"><input type="checkbox" data-key="rg-have"><span><b>颜色模块还在 I2C</b><small>红卡、绿卡（或红绿积木）各准备一张。</small></span></label>
+
+  <h2>1. 接线不用改</h2>
+  <p>左轮 M1，右轮 M3。颜色模块仍在 <code>I2C</code>。检测面朝前或朝下，方便把卡纸贴近。</p>
+  <figure class="example">
+    <img src="../范例/颜色接I2C.png" alt="颜色模块仍插在 I2C">
+    <figcaption>和 10 课同一个口。光敏、红外、摇杆可以继续留着。</figcaption>
+  </figure>
+  <div class="gate">
+    <strong>检查点：颜色模块在 I2C，桌上有红卡和绿卡吗</strong>
+    <p class="go">看见了：去装红绿信号程序。</p>
+    <p class="back">没看见：回到 <a href="颜色认停.html">10</a> 把插头插到 I2C，再找两张色卡。</p>
+  </div>
+
+  <h2>2. 装上红绿信号程序</h2>
+  <div class="box ok">
+    <strong>现成程序</strong>
+    <p><a class="hex" href="../程序/microbit-红绿信号.hex" download>下载 microbit-红绿信号.hex</a></p>
+    <p>拖进 MICROBIT 磁盘。拖进 MakeCode，能看到：红色最大且够大 → 两轮 0；绿色最大且够大 → 两轮 100；其他颜色 → 两轮 0（先停着等信号）。</p>
+  </div>
+  <figure class="example">
+    <img src="../范例/红绿信号-程序.png" alt="无限循环：红停、绿行、其他停">
+    <figcaption>颜色扩展仍是 Module_World_Color。门槛数字先用 100，教室灯光不同再改。</figcaption>
+  </figure>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。红卡会停，按右边的 B 也要能停。现成程序拖进 MakeCode 后，也能对照这些积木。图上按 B 就是：将 stopped 设为 true，两轮速度写成 0，再显示叉。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续原来的红绿判断。否则才按红卡、绿卡决定停或走。</li>
+  </ol>
+
+  <h2>3. 先架空，用两张卡试</h2>
+  <ol class="steps">
+    <li>车拿在手里，打开开关。检测面朝空处：点阵叉，轮子停（没有明确信号）。</li>
+    <li>绿卡贴近：点阵勾，两轮慢转。</li>
+    <li>红卡贴近：点阵叉，轮子停。</li>
+    <li>绿红分不清时，先按 B 停下，再改程序里的 100。想看 R 和 G，自己加一块「当按钮 A+B 同时按下」来显示。单独按 A 是重新开始。</li>
+    <li>架空看对了，再放到地上。一人举卡，一人看车。看完关掉开关。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：绿走、红停、没卡也停，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：绿走、红停、没卡也停。按右边的 B，两轮停，点阵是叉。按左边的 A，程序从头再跑。关掉开关。下一步 <a href="摇杆认方向.html">20 摇杆认方向</a>。想先改车头，打开 <a href="小飞车避障.html">13 超声波避障</a>。</p>
+    <p class="back">没看见：确认 I2C。换更鲜艳的红绿纸。仍混，把门槛从 100 调高一点。</p>
+  </div>
+
+  <h2>同车小改（由易到难）</h2>
+  <ol class="steps">
+    <li><strong>易：</strong>没卡时改成慢速爬行（两轮 40），只有红卡才硬停。</li>
+    <li><strong>中：</strong>绿行、红停、黄卡（R 和 G 都大）改成两轮 50 慢行通过。</li>
+    <li><strong>难：</strong>颜色仍在 I2C。超声波如果已经装在车头，插在 P9 P10：先看颜色，绿的时候才允许避障前进。</li>
+  </ol>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-红绿信号.hex">红绿信号</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="../index.html">总目录</a>
+    <a class="card ghost" href="颜色认停.html">上一课：颜色认停</a>
+    <a class="card" href="摇杆认方向.html">下一课：摇杆认方向</a>
+  </div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

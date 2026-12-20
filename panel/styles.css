@@ -27,6 +27,7 @@ header p, .status { color: var(--muted); }
   margin: 12px 0;
 }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.row[hidden], [hidden] { display: none !important; }
 button, .file {
   font: inherit;
   border: 0;
@@ -143,13 +144,14 @@ button, .file {
   border-radius: 12px;
   position: relative;
   overflow: hidden;
+  flex: 0 0 auto;
 }
 .wheel .mark {
   position: absolute;
   left: 50%;
   top: 8px;
   width: 8px;
-  height: 18px;
+  height: 16px;
   margin-left: -4px;
   background: #fff;
   border-radius: 4px;
@@ -185,3 +187,8 @@ button, .file {
 }
 .bits span.black { background: #222; color: white; }
 .toggle { display: flex; gap: 8px; align-items: center; }
+body.embed { padding: 10px; }
+body.embed h1 { font-size: 20px; }
+body.embed .card { margin: 8px 0; padding: 12px; }
+body.embed .ultra { height: 120px; }
+body.embed .led { width: 88px; height: 88px; }

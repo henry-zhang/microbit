@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>21 摇杆开车</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>21 摇杆开车</h1>
+  <p>还是同一块摇杆，留在 P2 P1。向上推，小飞车前进；松开就停。先架空看轮子，再放到地上。</p>
+</header>
+<main>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>接在上一课后面</strong>先做完 <a href="摇杆认方向.html">20 摇杆认方向</a>，确认四个箭头都对，再换这份会走路的程序。</div>
+  <div class="box warn"><strong>速度用 100</strong>和避障课一样，先用 100，不要用 255。打开开关前车拿在手里，轮子离开桌面。松开摇杆，车必须停。</div>
+  <div class="box note"><strong>不是手柄遥控</strong>这节只用套装里的摇杆模块，主板还是车上这一块。第二块板加手柄，见 <a href="手柄遥控.html">12 手柄遥控</a>。</div>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-摇杆开车.hex">小飞车模拟器</a>。摇杆开车的程序会自己装上，不用上传。左边 MakeCode，右边推摇杆看轮子。</div>
+  <div class="box warn"><strong>轮子不转时，先看口</strong>这节课不用的感应器先拔掉，超声波也先拔掉。推摇杆时轮子不动，先看每根线插在哪一口，不要只看模块还在不在。摇杆要在 P2 P1。如果超声波还插着，看它是不是误插到别的口。插的位置不同，结果不一定一样。</div>
+
+  <h2>1. 接线还是这些</h2>
+  <ul>
+    <li>左轮 M1，右轮 M3，黑线靠近电池。</li>
+    <li>摇杆仍在板上印着 <code>P2 P1</code> 的口。积木里仍选 P1P2。端子一边可以朝车尾，向上推就是朝车头。</li>
+    <li>这节课程序只用摇杆。超声波和其它这节课不用的感应器先拔掉。轮子不转时，再核对这些口。</li>
+  </ul>
+  <figure class="example">
+    <img src="../范例/摇杆官方接线-P1P2.png" alt="摇杆仍按官方图接到 P1 和 P2">
+    <figcaption>口别不变。只换程序。摇杆留着。</figcaption>
+  </figure>
+  <div class="gate">
+    <strong>检查点：摇杆还在 P2 P1，两轮线没松吗</strong>
+    <p class="go">看见了：去装摇杆开车程序。</p>
+    <p class="back">没看见：回到 <a href="摇杆认方向.html">20</a> 把摇杆接好，再看 <a href="../02-拼车单轮.html">02</a> 的 M1 / M3。</p>
+  </div>
+
+  <h2>2. 装上摇杆开车程序</h2>
+  <div class="box ok">
+    <strong>现成程序</strong>
+    <p><a class="hex" href="../程序/microbit-摇杆开车.hex" download>下载 microbit-摇杆开车.hex</a></p>
+    <p>拖进 MICROBIT 磁盘。拖进 MakeCode，能看到：上 → 两轮 100；下 → 两轮 -100；左 → M1 为 -100、M3 为 100；右 → M1 为 100、M3 为 -100；松开 → 两轮 0。</p>
+  </div>
+  <figure class="example">
+    <img src="../范例/摇杆开车-积木截图.png" alt="MakeCode 里摇杆开车积木：上下左右分别驱动 M1 和 M3">
+    <figcaption>MakeCode 里的积木。最底下「否则」还要把 M3 也设成 0。完整结构见下一张。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/摇杆开车-程序.png" alt="摇杆开车积木结构：上前进、下后退、左右旋转、松开停车">
+    <figcaption>上前进，下后退，左是左旋，右是右旋。松开两轮都是 0。速度 100。</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>下载上面的 hex，拖进 MICROBIT 磁盘。</li>
+    <li>想自己搭：遥杆在 SuperBitV2 观感类，直流电机在 SuperBitV2。</li>
+  </ol>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。现成程序拖进 MakeCode 后，也能对照这些积木。图上按 B 就是：将 stopped 设为 true，两轮速度写成 0，再显示叉。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续原来的摇杆开车动作。否则才按摇杆开车。按过 B 以后，再推摇杆也不要走。</li>
+  </ol>
+
+  <h2>3. 先架空推摇杆</h2>
+  <ol class="steps">
+    <li>车拿在手里，打开开关。松开摇杆：点阵小菱形，轮子停。</li>
+    <li>向上推：点阵向上箭头，两轮同向慢转，这是前进。</li>
+    <li>向下推：两轮一起反转，这是后退。</li>
+    <li>向左推：左轮反转、右轮正转，这是左旋。向右推则相反。</li>
+    <li>架空看对了，再放到空地上。旁边不要有楼梯。看完关掉开关。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：推就走、松就停，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：推就走、松就停。按右边的 B，两轮停，点阵是叉，再推摇杆也不走。按左边的 A，程序从头再跑。关掉开关。摇杆留着。下一步 <a href="小飞车避障.html">13 超声波避障</a>。超声波插到 P9 P10。</p>
+    <p class="back">没看见：一直转或一直停，先回 20 课看箭头。轮子根本不转，先看摇杆是不是在 P2 P1，这节课不用的感应器有没有拔掉，插头有没有插错口。轮子转向反了，看黑线方向。前进后退反了，对调程序里的 100 和 -100。</p>
+  </div>
+
+  <h2>同车小改（由易到难）</h2>
+  <ol class="steps">
+    <li><strong>易：</strong>把速度从 100 改成 70，地上更好跟。</li>
+    <li><strong>中：</strong>只有向上、向下才走；左右改成原地慢慢转，速度用 60。</li>
+    <li><strong>难：</strong>红外仍可留在 P5P11：红外检测到障碍时，即使摇杆向上也两轮 0。</li>
+  </ol>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-摇杆开车.hex">摇杆开车</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="../index.html">总目录</a>
+    <a class="card ghost" href="摇杆认方向.html">上一课：摇杆认方向</a>
+    <a class="card" href="小飞车避障.html">下一课：超声波避障</a>
+  </div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

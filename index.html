@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>小飞车从 0 到 1 · 总目录</title>
+<link rel="stylesheet" href="公共/common.css">
+</head>
+<body>
+<header>
+  <h1>小飞车从 0 到 1</h1>
+  <p>第一次玩 micro:bit 也可以跟。按下面序号打开。蓝色检查点：看见了就往下，没看见就按框里回头。</p>
+</header>
+<main>
+  <p>先做准备，再上入门三课。能用平板开走之后，同一辆车按改装难易往下做。整车拆开重拼放在改装之后。需要第二块板或另购模块的课，单独放在最后，按采购优先级排。</p>
+  <div class="box tip"><strong>用 iPhone / iPad 看课</strong>用 Safari 打开本页。字和按钮已经按手指点的大小排好。下载程序文件后，可在「文件」App 里找到；把程序拖进 MICROBIT 磁盘，请用电脑完成。</div>
+  <div class="box note"><strong>每次测试都用 A 和 B</strong>主板正面左边是 A，右边是 B。测试时按 B，程序停下，轮子停，点阵是叉。按 A，程序从头再跑。车要拿起来之前先按 B。下课再关扩展板开关。</div>
+  <div class="box tip car-sim"><strong>想一边写程序一边看轮子</strong>打开 <a href="car/lesson.html?view=projects">小飞车模拟器</a>，在「我的项目」里点一课，就会装上那一课的程序。这是原生 MakeCode：左边写积木，右边能看见轮子、车灯、传感器，还有手柄、蓝牙和 WiFi 遥控按钮。iPad 横屏可以直接点按。每一课最后也有入口。</div>
+  <div class="box warn"><strong>轮子不转时，先看口</strong>这节课不用的感应器先拔掉。轮子不动，有时跟没用的感应器插在哪一口有关，不一定每次都一样。不要只看桌上有没有这块模块，要看插头在板上印的哪一口。摇杆课看 P2 P1，超声波课看 P9 P10。</div>
+  <figure class="example">
+    <img src="范例/B停A重新开始.png" alt="测试时按 B 停下，按 A 重新开始">
+    <figcaption>从第 1 课开始，每次试程序都用这两颗按钮。</figcaption>
+  </figure>
+
+  <h2>准备</h2>
+  <p class="meta">上课前做完。开关先关着。</p>
+  <ol class="catalog">
+    <li>
+      <a href="公共/常规准备.html"><span class="num">0-1</span><span class="name">常规准备</span></a>
+      <span class="why">桌面、零件、数据线</span>
+    </li>
+    <li>
+      <a href="公共/充电.html"><span class="num">0-2</span><span class="name">电量检查和充电</span></a>
+      <span class="why">装电池、看灯、怎么充</span>
+    </li>
+    <li>
+      <a href="公共/平板要装的App.html"><span class="num">0-3</span><span class="name">平板要装的 App</span></a>
+      <span class="why">先 micro:bit，再 Yahboom</span>
+    </li>
+    <li>
+      <a href="公共/蓝牙配对.html"><span class="num">0-4</span><span class="name">蓝牙配对和常见问题</span></a>
+      <span class="why">第 3 课开车时再用</span>
+    </li>
+  </ol>
+
+  <h2>入门三课</h2>
+  <p class="meta">必须按顺序。第 2 课车一直架空，第 3 课才放到地上。</p>
+  <ol class="catalog">
+    <li>
+      <a href="01-点亮笑脸.html"><span class="num">01</span><span class="name">点亮笑脸</span></a>
+      <span class="why">约 60 分钟 · 认 A/B/复位，下载笑脸</span>
+    </li>
+    <li>
+      <a href="02-拼车单轮.html"><span class="num">02</span><span class="name">拼车，让一个轮子转</span></a>
+      <span class="why">约 90 分钟 · 拼积木，M1/M3，左轮转</span>
+    </li>
+    <li>
+      <a href="03-遥控开走.html"><span class="num">03</span><span class="name">遥控开走</span></a>
+      <span class="why">约 70 分钟 · 两轮、蓝牙、方向键、三关</span>
+    </li>
+  </ol>
+
+  <h2>同一辆车改装（盒内配件）</h2>
+  <p class="meta">由易到难。只用套件里已有的模块。光敏、指南针、电位器、红外、颜色这些课不拆车。这节课用不到的感应器先拔掉。见光避障要先装好超声波。教室赛道是校内训练，不是国赛报名说明。</p>
+  <div class="box note"><strong>车上固定接口</strong>板上印的是两个针脚号。积木里选的是连在一起的名字。<br>光敏：P3 P0，积木 P0P3。电位器：P6 P4，积木 P4P6。摇杆：P2 P1，积木 P1P2。超声波：P9 P10，积木 P10P9。红外：P11 P5，积木 P5P11。颜色和灰度插 I2C。口可以对上，但下一课用不到的感应器仍要先拔掉。轮子不转时，先核对这些口。</div>
+  <figure class="example">
+    <img src="范例/车上固定接口.png" alt="小飞车传感器固定接口对照表">
+    <figcaption>插一次，后面的课继续留在车上。</figcaption>
+  </figure>
+  <ol class="catalog">
+    <li>
+      <a href="进阶/街舞达人.html"><span class="num">04</span><span class="name">街舞达人</span></a>
+      <span class="why">不拆车 · 跳线帽 + 换程序</span>
+    </li>
+    <li>
+      <a href="进阶/天黑开车灯.html"><span class="num">05</span><span class="name">天黑开车灯</span></a>
+      <span class="why">不拆车 · 光敏插 P3 P0，暗了亮灯</span>
+    </li>
+    <li>
+      <a href="进阶/见光才走.html"><span class="num">06</span><span class="name">见光才走</span></a>
+      <span class="why">不拆车 · 够亮慢行，挡住就停</span>
+    </li>
+    <li>
+      <a href="进阶/点阵指北.html"><span class="num">07</span><span class="name">点阵指北</span></a>
+      <span class="why">不拆车 · 主板自带指南针，箭头指方向</span>
+    </li>
+    <li>
+      <a href="进阶/电位器调速.html"><span class="num">08</span><span class="name">电位器调速</span></a>
+      <span class="why">不拆车 · 电位器插 P6 P4，光敏留着</span>
+    </li>
+    <li>
+      <a href="进阶/红外挡停.html"><span class="num">09</span><span class="name">红外挡停</span></a>
+      <span class="why">不拆车 · 红外插 P11 P5，挡住就停</span>
+    </li>
+    <li>
+      <a href="进阶/颜色认停.html"><span class="num">10</span><span class="name">颜色认停</span></a>
+      <span class="why">不拆车 · 颜色 I2C，红卡贴近就停</span>
+    </li>
+    <li>
+      <a href="进阶/红绿信号.html"><span class="num">11</span><span class="name">红绿信号</span></a>
+      <span class="why">不拆车 · 红停绿行，练比赛信号灯</span>
+    </li>
+    <li>
+      <a href="进阶/摇杆认方向.html"><span class="num">20</span><span class="name">摇杆认方向</span></a>
+      <span class="why">不拆车 · 摇杆插 P2 P1，点阵箭头认方向</span>
+    </li>
+    <li>
+      <a href="进阶/摇杆开车.html"><span class="num">21</span><span class="name">摇杆开车</span></a>
+      <span class="why">同车 · 推摇杆前进后退，松开就停</span>
+    </li>
+    <li>
+      <a href="进阶/小飞车避障.html"><span class="num">13</span><span class="name">超声波避障</span></a>
+      <span class="why">改车头 · 超声波插 P9 P10，摇杆留着</span>
+    </li>
+    <li>
+      <a href="进阶/见光避障.html"><span class="num">14</span><span class="name">见光避障</span></a>
+      <span class="why">同车 · 光敏 P3 P0 + 超声波 P9 P10</span>
+    </li>
+    <li>
+      <a href="进阶/灰度循迹.html"><span class="num">15</span><span class="name">灰度循迹开车</span></a>
+      <span class="why">五路灰度 I2C · 沿黑胶带纠偏</span>
+    </li>
+    <li>
+      <a href="进阶/教室赛道.html"><span class="num">16</span><span class="name">教室赛道</span></a>
+      <span class="why">校内训练 · 胶带赛道自主计分</span>
+    </li>
+    <li>
+      <a href="进阶/HuskyLens认色停车.html"><span class="num">18</span><span class="name">HuskyLens 认色停车</span></a>
+      <span class="why">SEN0305 · 5V + I2C · 见 ID1 色块停车</span>
+    </li>
+  </ol>
+
+  <h2>拆开重拼</h2>
+  <p class="meta">不是改装。要把小飞车拆开。盒内改装做完再来。</p>
+  <ol class="catalog">
+    <li>
+      <a href="进阶/下一辆车.html"><span class="num">17</span><span class="name">铁甲圣手 · 搬运达人 · 翻斗车</span></a>
+      <span class="why">舵机接 S1 · 钢琴键动手爪或车斗</span>
+    </li>
+  </ol>
+
+  <h2>另购 / 第二块板</h2>
+  <p class="meta">主线做完再考虑。图传练第一视角；手柄要多一块 micro:bit。</p>
+  <ol class="catalog">
+    <li>
+      <a href="进阶/摄像头.html"><span class="num">19</span><span class="name">WiFi 摄像头</span></a>
+      <span class="why">YahboomCam · 第一视角遥控</span>
+    </li>
+    <li>
+      <a href="进阶/手柄遥控.html"><span class="num">12</span><span class="name">手柄遥控</span></a>
+      <span class="why">第二块 micro:bit + 摇杆手柄</span>
+    </li>
+  </ol>
+</main>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>06 见光才走</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>06 见光才走</h1>
+  <p>还是同一块光敏，留在 P3 P0。够亮时小飞车慢速直行，挡住或偏暗就停住。先架空看轮子，再放到地上。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-见光才走.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>接在上一课后面</strong>先做完 <a href="天黑开车灯.html">05 天黑开车灯</a>，确认光敏在 P3 P0、用手挡会有反应，再换这个会走路的程序。光敏继续留着。</div>
+  <div class="box warn"><strong>速度用 100</strong>和避障课一样，先用 100，不要用 255。打开开关前车拿在手里，轮子离开桌面。</div>
+
+  <h2>1. 接线还是这些</h2>
+  <ul>
+    <li>左轮 M1，右轮 M3，黑线靠近电池。</li>
+    <li>光敏仍在板上印着 <code>P3 P0</code> 的口，感光头朝前上方或朝上。积木里仍选 P0P3。</li>
+    <li>已经插上的电位器、红外、摇杆可以留着。这节课程序只用光敏。</li>
+  </ul>
+  <figure class="example">
+    <img src="../范例/光敏接P0P3.png" alt="光敏仍插在 P3 P0，电机 M1 和 M3">
+    <figcaption>口别不变。只换程序。</figcaption>
+  </figure>
+  <div class="gate">
+    <strong>检查点：光敏还在 P3 P0，两轮线没松吗</strong>
+    <p class="go">看见了：去装见光才走的程序。</p>
+    <p class="back">没看见：回到 <a href="天黑开车灯.html">05</a> 把光敏插好，再看 <a href="../02-拼车单轮.html">02</a> 的 M1 / M3。</p>
+  </div>
+
+  <h2>2. 装上见光才走程序</h2>
+  <div class="box ok">
+    <strong>现成程序</strong>
+    <p><a class="hex" href="../程序/microbit-见光才走.hex" download>下载 microbit-见光才走.hex</a></p>
+    <p>拖进 MICROBIT 磁盘。拖进已经打开的 MakeCode，能看到：光敏 P0P3 大于等于 800 时笑脸，M1 和 M3 都是 100；否则睡着图标，两个电机都是 0。</p>
+  </div>
+  <figure class="example">
+    <img src="../范例/见光才走-程序.png" alt="无限循环：光敏大于等于 800 则两轮 100，否则两轮 0">
+    <figcaption>积木结构。光敏在 SuperBitV2 模拟类，引脚 P0P3。直流电机在 SuperBitV2 里。</figcaption>
+  </figure>
+  <div class="box note"><strong>和官方光控双足的差别</strong>双足课光敏接 P1、P2 那一口。小飞车光敏留在 P3 P0，积木选 P0P3，左右轮一起走，速度 100。</div>
+  <ol class="steps">
+    <li>下载上面的 hex，拖进 MICROBIT 磁盘。</li>
+    <li>想自己搭：扩展还是 <code>https://github.com/YahboomTechnology/SuperBitLibV2</code>，按上图搭。</li>
+  </ol>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。现成程序拖进 MakeCode 后，也能对照这些积木。图上按 B 就是：将 stopped 设为 true，两轮速度写成 0，再显示叉。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续原来的见光才走动作。否则才按光敏决定走或停。</li>
+  </ol>
+
+  <h2>3. 先架空，再轻轻试车</h2>
+  <ol class="steps">
+    <li>车拿在手里，打开开关。</li>
+    <li>对着窗户或灯。点阵是笑脸，两只轮子同向慢转。</li>
+    <li>用手挡住光敏。点阵变成睡着，轮子停。</li>
+    <li>架空看对了，再放到空地上。旁边不要有楼梯。看完关掉开关。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：亮了走、挡住停，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：亮了走、挡住停。按右边的 B，两轮停，点阵是叉。按左边的 A，程序从头再跑。关掉开关。下一步 <a href="点阵指北.html">07 点阵指北</a>。</p>
+    <p class="back">没看见：一直走或一直停。先改 800。轮子转向反了，回到 M1 / M3 和黑线方向。</p>
+  </div>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-见光才走.hex">见光才走</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="../index.html">总目录</a>
+    <a class="card ghost" href="天黑开车灯.html">上一课：天黑开车灯</a>
+    <a class="card" href="点阵指北.html">下一课：点阵指北</a>
+  </div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

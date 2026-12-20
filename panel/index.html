@@ -9,22 +9,22 @@
 <body>
   <header>
     <h1>小飞车面板</h1>
-    <p>MakeCode 继续写程序。这里看轮子、超声波和传感器。车默认架空，轮子转，车不往前跑。</p>
+    <p>课上的程序会自己装上，不用上传。这里看轮子、超声波和传感器。车默认架空，轮子转，车不往前跑。</p>
   </header>
 
-  <section class="card">
-    <h2>放进程序</h2>
-    <div class="row">
+  <section class="card" id="load-card">
+    <h2>当前程序</h2>
+    <div class="row" id="load-actions" hidden>
       <button type="button" data-hex="../程序/microbit-驱动电机.hex" id="btn-motor">驱动电机</button>
       <button type="button" data-hex="../程序/microbit-摇杆开车.hex" id="btn-joy">摇杆开车</button>
       <button type="button" data-hex="../程序/小飞车避障.hex" id="btn-avoid">超声波避障</button>
     </div>
-    <div class="row">
-      <label class="file">把下载的 hex 拖进来或点这里选
+    <p id="program-name" class="status">正在装上课上的程序。不用上传，也不用选择。</p>
+    <div class="row" id="load-file">
+      <label class="file">不换程序就不用点。要换成自己刚做好的程序时，再点这里。
         <input id="hex-file" type="file" accept=".hex,text/plain">
       </label>
     </div>
-    <p id="program-name" class="status">还没有放进程序。先点上面三个里的一个。</p>
     <p id="warn" class="warn" hidden></p>
   </section>
 
@@ -37,6 +37,8 @@
     </div>
     <div class="car-wrap">
       <div class="wheel left" id="wheel-m1">
+        <span class="mark"></span>
+        <span class="mark"></span>
         <span class="mark"></span>
       </div>
       <div class="car">
@@ -53,6 +55,8 @@
         <p class="jack">架空</p>
       </div>
       <div class="wheel right" id="wheel-m3">
+        <span class="mark"></span>
+        <span class="mark"></span>
         <span class="mark"></span>
       </div>
     </div>

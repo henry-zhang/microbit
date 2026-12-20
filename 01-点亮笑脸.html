@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>01 点亮笑脸 · 小飞车从 0 到 1</title>
+<link rel="stylesheet" href="公共/common.css">
+</head>
+<body>
+<header>
+  <a href="index.html">总目录</a>
+  <h1>01 点亮笑脸</h1>
+  <p>约 60 分钟 · 看见笑脸就可以收</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="car/index.html?lang=zh-cn&car=new#home">小飞车模拟器</a>，给新项目起个名字，点「创建」。左边还是 MakeCode。这节课自己搭笑脸，不用上传程序。</div>
+
+      <div class="box tip"><strong>今天只做这一件事</strong>把程序放进主板，25 盏灯变成一张笑脸。先不拼车，轮子先不动。</div>
+      <h3>1. 先做公共准备</h3>
+      <p>零件、充电、平板 App 写在公共页面里。充电要是还没充满，可以先用 USB 上课，下课再接着充。</p>
+      <ol class="steps">
+        <li>打开 <a href="公共/常规准备.html">常规准备</a>，按页面打勾。开关保持关闭。</li>
+        <li>打开 <a href="公共/充电.html">电量检查和充电</a>。拔掉 USB 之后灯还能稳定亮，再往下。灯不亮就先充电，这节课可以先用电脑上的 USB。</li>
+        <li>打开 <a href="公共/平板要装的App.html">平板要装的 App</a>。先装 <b>micro:bit</b>（商店搜 micro:bit 或 mbit），再装 <b>Yahboom</b>。今天先不要连接小车。</li>
+      </ol>
+      <h3>小飞车再多拿这些</h3>
+      <p>找到一件，就点左边的方框。今天先放在桌上，先不拼。</p>
+      <label class="check"><input type="checkbox" data-key="car-motor"><span><b>减速电机 × 2</b><small>带红黑线。左轮一个，右轮一个，插头以后要插进 M1、M3。</small></span></label>
+      <label class="check"><input type="checkbox" data-key="car-wheel"><span><b>两个红色驱动轮，一个灰色万向轮</b><small>红轮以后套在电机轴上。灰色的小轮按拼装图装。</small></span></label>
+      <label class="check"><input type="checkbox" data-key="car-brick"><span><b>小飞车积木</b><small>按组装图拿孔梁和销钉。今天先放在盒子里。</small></span></label>
+      <h3>2. 指出 A、B 和复位</h3>
+      <figure class="example">
+        <img src="范例/主板V2正面背面.png" alt="micro:bit V2 正面标着按钮 A 和按钮 B，背面标着复位按钮">
+        <figcaption>上图是正面：金色触点朝下时，左边是 A，右边是 B。下图是背面：复位按钮在 USB 口旁边。A 和 B 是主板上的两颗按钮，不是键盘，也不是平板上的键。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>主板正面朝上，金色触点朝下。指出左边的 A，再指出右边的 B。</li>
+        <li>翻到背面，指出复位按钮。课上让程序从头再跑，先按左边的 A。背面这一颗也能重来。</li>
+        <li>指完把主板放回桌上。今天先不写按钮程序。</li>
+      </ol>
+      <h3>3. 连上电脑</h3>
+      <figure class="example">
+        <img src="范例/电脑里的MICROBIT磁盘.png" alt="电脑里出现名叫 MICROBIT 的磁盘，里面有 MICROBIT.HTM">
+        <figcaption>线插好后，电脑里会多出这个磁盘。看到 MICROBIT 这个名字，就说明线是对的。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>用 USB 线把 micro:bit 接到电脑。</li>
+        <li>对照上图，找到名字里有 MICROBIT 的磁盘。</li>
+        <li>浏览器打开 <a href="car/index.html?lang=zh-cn&car=new#home">小飞车模拟器</a>，给新项目起个名字，点「创建」。左边就是 MakeCode。也可以另开 <a href="https://makecode.microbit.org/?lang=zh-cn" target="_blank" rel="noopener">MakeCode 中文页面</a>。</li>
+      </ol>
+      <div class="gate">
+        <strong>检查点：电脑里有没有 MICROBIT</strong>
+        <p class="go">看见了：继续第 4 步，新建项目。</p>
+        <p class="back">没看见：换一根能传数据的线，再看 <a href="公共/常规准备.html">常规准备</a> 里的数据线。先不要新建项目。</p>
+      </div>
+      <h3>4. 新建项目</h3>
+      <figure class="example">
+        <img src="范例/新建项目.png" alt="MakeCode 首页紫色的新建项目按钮">
+        <figcaption>点这块紫色的「新建项目」。名字写成「笑脸」，再点创建。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>点紫色的「新建项目」，名字就叫「笑脸」。</li>
+      </ol>
+      <h3>5. 先看图，再拖积木</h3>
+      <figure class="example">
+        <img src="范例/基本-显示图标.png" alt="在基本分类里找到显示图标和当开机时">
+        <figcaption>先在蓝色的「基本」里找到这两块。图上的图标是爱心，等一下选笑脸。</figcaption>
+      </figure>
+      <figure class="example">
+        <img src="范例/开机显示笑脸.png" alt="显示图标放进当开机时，图标是笑脸，模拟器上也是笑脸">
+        <figcaption>拖好之后应该是这样：「显示图标」卡在「当开机时」里面，左边模拟器亮出笑脸。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>点左边蓝色的「基本」。把「显示图标」拖进「当开机时」里面。</li>
+        <li>点图标旁的小三角，选笑脸。左边模拟器也要是笑脸。</li>
+      </ol>
+      <div class="gate">
+        <strong>检查点：模拟器是不是笑脸</strong>
+        <p class="go">看见了：左边模拟器是笑脸，去第 6 步下载。</p>
+        <p class="back">没看见：还是爱心，或没有图案。回到第 5 步，点小三角改成笑脸。先不要点下载。</p>
+      </div>
+      <h3>6. 下载到主板</h3>
+      <figure class="example">
+        <img src="范例/编辑器和下载.png" alt="MakeCode 编辑器左下角有紫色的下载按钮">
+        <figcaption>下载按钮在左下角，是紫色的「下载」。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>点左下角紫色的「下载」。</li>
+        <li>如果弹出窗口，要你连接 micro:bit：先点「下一步」，再点 <b>Download as File</b>（下载为文件）。不要点 Pair。</li>
+        <li>电脑下载出一个文件。把这个文件拖进 MICROBIT 磁盘。</li>
+        <li>灯闪一下。正面出现笑脸，就可以停在这里。</li>
+        <li>再搭两块按钮积木。点左边「输入」，拖出「当按钮 B 被按下时」，里面放「基本」里的「显示图标」，选叉。再拖出「当按钮 A 被按下时」，里面放「重置」。重置在「高级」里的「控制」。</li>
+        <li>再下载一次。笑脸出来后，按 B，点阵变成叉。按 A，笑脸重新出现。</li>
+      </ol>
+      <div class="box note"><strong>以后每次测试都这样</strong>B 让程序停下，A 让程序从头再跑。主板背面的复位按钮也能重来，课上先用 A。</div>
+      <div class="box note"><strong>下载成功的样子</strong>主板背面黄灯快闪，结束后正面出现笑脸。磁盘弹出来又回来，也是正常的。</div>
+      <div class="gate">
+        <strong>检查点：笑脸、B 停下、A 重来都看见了吗</strong>
+        <p class="go">看见了：正面先是笑脸。按右边的 B，点阵变成叉。按左边的 A，笑脸重新出现。打开下一课 <a href="02-拼车单轮.html">02 拼车，让一个轮子转</a>。</p>
+        <p class="back">没看见：没有笑脸，再做第 6 步。笑脸有了，但按 B 不变叉，或按 A 不重来，回到第 6 步把两块按钮积木搭上再下载。仍然没有笑脸，回到检查点「电脑里有没有 MICROBIT」，确认文件拖进了那个磁盘。</p>
+      </div>
+      <div class="box tip"><strong>还有时间再改一改</strong>把笑脸换成爱心，用同样的方法再下载一次。能换图案，就说明你会「改程序 → 下载 → 看结果」了。</div>
+    
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="car/index.html?lang=zh-cn&car=new#home">小飞车模拟器</a>，给新项目起个名字，点「创建」。照这一课再搭一遍，右边的板子会亮起笑脸。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="index.html">总目录</a>
+    <a class="card" href="02-拼车单轮.html">下一课：拼车</a>
+  </div>
+</main>
+<script src="公共/checklist.js"></script>
+
+</body>
+</html>

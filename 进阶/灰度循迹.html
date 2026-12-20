@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>15 灰度循迹开车</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>15 灰度循迹开车</h1>
+  <p>emakefun 五路灰度接 I2C，探头朝下沿黑胶带走。不拆车，先架空再上地。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-灰度循迹.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>今天只干这一件事</strong>地上贴一条黑胶带：中间探头压在黑线上时直行，偏左就往左修，偏右就往右修；完全丢线就停车。</div>
+  <div class="box note"><strong>要加两个扩展</strong>SuperBitLibV2，再加灰度 V3：<code>https://github.com/emakefun-makecode-extensions/emakefun_five_line_tracker_v3</code>。现成 hex 里已经带上了。若买成红外版，才用 V2 扩展 <code>…/emakefun_five_line_tracker</code>。</div>
+  <label class="check"><input type="checkbox" data-key="line-have"><span><b>找到五路灰度模块和双头线</b><small>白光探头那一面朝下。线是 PH2.0 四芯双头。</small></span></label>
+
+  <h2>1. 灰度模块接到 I2C</h2>
+  <p>开关先关掉。左轮仍是 M1，右轮仍是 M3。探头朝下，离地大约 1 厘米，不要被积木挡住。</p>
+  <ol class="steps">
+    <li>模块用随机 <code>PH2.0</code> 双头线接到扩展板印着 <code>I2C</code> 的口。</li>
+    <li><strong>先对线序再通电：</strong>Super:bit 的 I2C 口顺序是 <code>3.3V · SCL · SDA · GND</code>；emakefun 模块侧是 <code>G · V · SDA · SCL</code>。两边丝印不一致时，不要硬插满插——按名称对接：模块 <code>G→GND</code>、<code>V→3.3V</code>、<code>SDA→SDA</code>、<code>SCL→SCL</code>。对不上就改用杜邦散头按名接线。</li>
+    <li>颜色模块可以插另一个 I2C 口，地址一般不冲突。超声波、红外、摇杆可以继续留着。线如果扯到探头，再把探头那根线理顺。</li>
+  </ol>
+  <figure class="example">
+    <img src="../范例/灰度接I2C.png" alt="Super:bit I2C 与 emakefun 五路灰度按名对接线序">
+    <figcaption>官方文档接口为 PH2.0（G V SDA SCL）。板上口序不同，必须按名对接，不要硬插满插。</figcaption>
+  </figure>
+  <div class="gate">
+    <strong>检查点：线序按名对上了吗</strong>
+    <p class="go">看见了：去装循迹程序。</p>
+    <p class="back">没看见：不要只看插头方向。对照丝印：G/V/SDA/SCL 各自接到 GND/3.3V/SDA/SCL。</p>
+  </div>
+
+  <h2>2. 装上灰度循迹程序</h2>
+  <div class="box ok">
+    <strong>现成程序</strong>
+    <p><a class="hex" href="../程序/microbit-灰度循迹.hex" download>下载 microbit-灰度循迹.hex</a></p>
+    <p>拖进 MICROBIT 磁盘。拖进 MakeCode，能看到：创建地址 <code>0x50</code> 的五路追踪器；读 0～4 路数字值（0=黑，1=白）；中间压黑且两侧白则两轮 80；左侧更黑则左慢右快；右侧更黑则左快右慢；完全丢线则停车。</p>
+  </div>
+  <figure class="example">
+    <img src="../范例/灰度循迹-程序.png" alt="灰度循迹：读五路数字值后纠偏或停车">
+    <figcaption>积木结构。灰度在 Emakefun FiveLineTrackerV3，电机在 SuperBitV2（M1 / M3）。速度先用 80。</figcaption>
+  </figure>
+  <figure class="example">
+    <img src="../范例/灰度官方积木-Mixly.png" alt="emakefun 官方五路灰度 V3 图形积木：数字值与模拟值">
+    <figcaption>官方文档里的图形积木参考（Mixly）：可读数字值（黑线）和模拟值。本课 MakeCode 扩展同类能力，地址 <code>0x50</code>。</figcaption>
+  </figure>
+  <div class="box note"><strong>积木对应</strong>灰度在 Emakefun FiveLineTrackerV3。电机在 SuperBitV2，口是 M1 / M3。速度先用 80，不要用 255。</div>
+  <ol class="steps">
+    <li>下载上面的 hex，拖进 MICROBIT 磁盘。</li>
+    <li>想自己搭：先加两个扩展，再按上图逻辑搭无限循环。</li>
+  </ol>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。丢线会停，按右边的 B 也要能停。现成程序拖进 MakeCode 后，也能对照这些积木。图上按 B 就是：将 stopped 设为 true，两轮速度写成 0，再显示叉。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里已经有显示笑脸。在它旁边再放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>「无限循环」最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续原来的循迹动作。否则才按五路灰度纠偏或丢线停车。</li>
+  </ol>
+
+  <h2>3. 先架空，再用胶带试</h2>
+  <ol class="steps">
+    <li>车拿在手里，打开开关。点阵先有笑脸。</li>
+    <li>探头对着白纸或桌面：点阵叉，轮子停（丢线）。</li>
+    <li>探头对着黑胶带中段：点阵勾，两轮同向慢转。</li>
+    <li>只把左侧探头压到黑线上：点阵左箭头，左轮更慢、右轮更快。</li>
+    <li>架空看对了，再放到贴好黑胶带的空地。弯角不要太急。看完关掉开关。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：压在线上会走、偏了会修，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：压在线上会走、偏了会修。按右边的 B，两轮停，点阵是叉。按左边的 A，程序从头再跑。关掉开关。下一步可练 <a href="教室赛道.html">16 教室赛道</a> 循迹得分项。认标志见 <a href="HuskyLens认色停车.html">HuskyLens 认色停车</a>。</p>
+    <p class="back">没看见：再核线序。黑胶带不够黑或离地太高会丢线。一直抖，把速度 80 改小一点再下载。</p>
+  </div>
+
+  <h2>同车小改（由易到难）</h2>
+  <ol class="steps">
+    <li><strong>易：</strong>自己加一块「当按钮 A+B 同时按下」，滚动显示五路数字值，方便看哪路压到黑线。单独按 A 仍然是重新开始。</li>
+    <li><strong>中：</strong>把直行速度从 80 改成 60，弯道更稳。</li>
+    <li><strong>难：</strong>丢线后不立刻停，先慢速原地转一小会儿再找线。</li>
+  </ol>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-灰度循迹.hex">灰度循迹开车</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+  <div class="lesson-bar">
+    <a class="card ghost" href="../index.html">总目录</a>
+    <a class="card ghost" href="见光避障.html">上一课：见光避障</a>
+    <a class="card" href="HuskyLens认色停车.html">下一课：HuskyLens</a>
+  </div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>

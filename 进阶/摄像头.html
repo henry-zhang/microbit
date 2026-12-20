@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>15 WiFi 摄像头</title>
+<link rel="stylesheet" href="../公共/common.css">
+</head>
+<body>
+<header>
+  <a href="../index.html">返回总目录</a>
+  <h1>15 WiFi 摄像头</h1>
+  <p>YahboomCam 要另买。主线改装请先做教室赛道 / 拆开重拼。</p>
+</header>
+<main>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/lesson.html?hex=microbit-wifi-摄像头.hex">小飞车模拟器</a>。课上的程序会自己装上，不用上传。左边还是 MakeCode，右边看轮子和传感器。</div>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，轮子停，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box warn"><strong>另购模块</strong>图传只练第一视角才需要。买到之前，回 <a href="../index.html">总目录</a> 做盒内课或 <a href="HuskyLens认色停车.html">认色停车</a>。</div>
+  <label class="check"><input type="checkbox" data-key="cam-have"><span><b>WiFi 摄像头模块在桌上</b><small>套装课写着：本案例的 WiFi 摄像头模块需另购。</small></span></label>
+  <div class="gate">
+    <strong>检查点：模块买到了吗</strong>
+    <p class="go">看见了：车先不用拆。左轮 M1，右轮 M3，黑线靠近电池。按模块说明书把它固定到车上，再接线。</p>
+    <p class="back">没看见：回到 <a href="见光避障.html">14 见光避障</a>，或去做 <a href="教室赛道.html">16 教室赛道</a> / <a href="下一辆车.html">17 要拆开重拼的车</a>。先不要下载下面的程序。</p>
+  </div>
+
+  <h2>1. 用热点，先不要连家里的 WiFi</h2>
+  <ol class="steps">
+    <li>开关关掉。摄像头按套装图接到车上。电机仍是左边 M1、右边 M3。</li>
+    <li>下载 <a href="../程序/microbit-wifi-摄像头.hex" download>microbit-wifi-摄像头.hex</a>，拖进 MICROBIT 磁盘。拖进 MakeCode 能看到：先爱心，再版本号，再勾，然后显示热点 IP。前进时 M1 和 M3 都是 255。按 B 两轮停并显示叉，按 A 重新开始。</li>
+    <li>打开开关。点阵先是爱心，再显示固件版本，出现勾之后，开始显示 ap_ip:192.168.4.1。</li>
+    <li>手机连热点，名字是 Yahboom_ESP32_WIFI，没有密码。</li>
+    <li>打开 YahboomCam。商店里可以搜 YahboomCam 或亚博智能。相机 IP 填 192.168.4.1，再点登录。</li>
+    <li>登录后能看见画面。用上面的前进、后退、左转、右转开车。这辆小飞车的舵机控不了。</li>
+  </ol>
+  <div class="box note"><strong>自己搭时，按 B 要停下</strong>变量名字是 <code>stopped</code>，不是 STOP。现成程序拖进 MakeCode 后，如果没看见停下积木，按下面补上。</div>
+  <ol class="steps">
+    <li>点左边「变量」，再点「新建变量」，名字写成 <code>stopped</code>。</li>
+    <li>「当开机时」里已经有爱心和热点地址。在旁边再放红色的「将 stopped 设为」。点左边「逻辑」，把绿色菱形 <code>false</code> 拖到这块红色积木上。界面上是 true / false，不是中文的「真 / 假」。</li>
+    <li>点左边「输入」，放「当按钮 B 被按下时」。里面放「将 stopped 设为」，再从「逻辑」拖绿色菱形 <code>true</code> 到红色积木上。M1 和 M3 速度都写成 0。点左边蓝色的「基本」，放「显示图标」，选叉。</li>
+    <li>再放「当按钮 A 被按下时」，里面放「重置」。「重置」在「高级」里的「控制」。</li>
+    <li>开车那一段循环最上面放「如果」。「如果」在「逻辑」里。stopped 为 true 时，两轮速度写成 0，保持停下，不要继续听手机开车。</li>
+  </ol>
+  <div class="box note"><strong>先拿在手里</strong>点一次前进，看轮子方向，再放到地上。要改成连家里的 WiFi，看套装课里的 STA 那一节。这一页先用热点。</div>
+  <div class="gate">
+    <strong>检查点：手机上能看见画面，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：画面在动，方向键能开车。按右边的 B，两轮停，点阵是叉。按左边的 A，程序从头再跑，点阵重新显示爱心和热点地址。四步改装做完了。</p>
+    <p class="back">没看见：点阵还没有 ap_ip。等勾出现。手机没连上 Yahboom_ESP32_WIFI，就先别开 App。IP 不要改成别的数。</p>
+  </div>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/lesson.html?hex=microbit-wifi-摄像头.hex">WiFi 摄像头</a>。会装上这一课的程序：左边改积木，右边能看见轮子、车灯和传感器，还有遥控按钮。iPad 横屏可以直接点按。</div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>
