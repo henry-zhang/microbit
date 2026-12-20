@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>前轮转向</title>
+<link rel="stylesheet" href="../公共/common.css">
+<style>
+  .blocks { display: flex; flex-direction: column; align-items: flex-start; margin: 8px 0 16px; }
+  .blk { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 36px; padding: 6px 12px; margin-top: 2px; color: #fff; font-size: 16px; line-height: 1.35; border-radius: 4px; }
+  .blk.hat { border-radius: 14px 14px 4px 4px; padding-top: 10px; }
+  .blk.basic { background: #1e90ff; }
+  .blk.input { background: #cf2fcf; }
+  .blk.var { background: #dc143c; }
+  .blk.logic { background: #4c97ff; }
+  .blk.motor { background: #e6a100; }
+  .blk .pill { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: 12px; background: #fff; color: #222; }
+  .blk .bool { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 12px; background: #59c059; color: #fff; }
+  .nest { margin: 4px 0 4px 18px; padding-left: 10px; border-left: 4px solid #4c97ff; }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">返回课程首页</a>
+  <h1>前轮转向</h1>
+  <p>这辆车转弯靠前轮。舵机转一下，小齿轮推齿条，齿条再推左右前轮。后轮只负责前进。先架空看齿条，再放到地上。</p>
+</header>
+<main>
+  <div class="box note"><strong>测试时按 B 和 A</strong>按主板右边的 B：程序停下，后轮停，前轮回正，点阵是叉。按左边的 A：程序从头再跑。要拿起车，先按 B。</div>
+  <div class="box tip"><strong>和前面的车不一样</strong>小飞车转弯，是左边轮子和右边轮子转得不一样快。这辆车的后轮两边速度一样，方向由前轮决定。舵机插在扩展板的 S1。</div>
+  <div class="box tip"><strong>一边搭一边看</strong>打开 <a href="../car/index.html?lang=zh-cn&car=new#home">小飞车模拟器</a>，给新项目起个名字，点「创建」。再点齿轮，选扩展，搜索 <code>SuperBitV2</code> 并加上。橙色的「舵机(180)」和「直流电机」就在左边。模拟器里原来的小飞车不会跟着齿条转，积木对不对，以真车前轮为准。</div>
+
+  <h2>1. 先看这套转向怎么动</h2>
+  <figure class="example">
+    <img src="转向机构.jpg" alt="前轮转向机构：小齿轮带动齿条，齿条推动左右前轮">
+    <figcaption>舵机带动小齿轮。齿轮转，齿条左右滑。齿条推动左右前轮一起转。</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>找到中间那颗黑色小齿轮。它要套在舵机的轴上。</li>
+    <li>齿轮下面是黑色齿条。齿轮一转，齿条就左右移动。</li>
+    <li>齿条两端连着左右前轮。齿条往哪边滑，两个前轮就往哪边转。</li>
+    <li>齿条停在正中间时，两个前轮朝正前方。这时车走直线。</li>
+  </ol>
+  <div class="box note"><strong>为什么用 90 度</strong>舵机(180) 能转到的角度是 0 到 180。90 度在正中间。程序开机就让舵机转到 90 度，前轮才摆正。</div>
+  <div class="gate">
+    <strong>检查点：齿条在中间时，两个前轮都朝前吗</strong>
+    <p class="go">看见了：前轮朝前，齿条在中间。去接线。</p>
+    <p class="back">没看见：齿条偏在一边，或一边轮子朝里、一边朝外。先把转向机构拆开，按图从第 1 步重拼，再装轮子。</p>
+  </div>
+
+  <h2>2. 线这样插</h2>
+  <p>开关先关掉。看扩展板上印的字。</p>
+  <ol class="steps">
+    <li>左后轮插 M1，右后轮插 M3。黑线靠近电池。</li>
+    <li>转向舵机插 S1。橙色线对着 S1 上黄色的那一根针。</li>
+    <li>前轮不要接电机。前轮只跟着齿条转。</li>
+    <li>这节课不用的感应器先拔掉。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：后轮在 M1 和 M3，舵机在 S1 吗</strong>
+    <p class="go">看见了：三根线都对上了。先不要打开开关，去做第 3 步对中。</p>
+    <p class="back">没看见：舵机插到了别的口，或橙色线没有对着黄针。关掉开关，按上面三步重插。</p>
+  </div>
+
+  <h2>3. 先对中，再装齿轮</h2>
+  <div class="box warn"><strong>齿轮先别套上</strong>程序还没让舵机转到 90 度之前，不要把小齿轮套死在舵机轴上。角度歪了，后面写 90 度，车也会一直偏着走。</div>
+  <ol class="steps">
+    <li>小齿轮先从舵机轴上取下来。</li>
+    <li>按第 4 步把程序下载进去。打开开关，等舵机自己转到 90 度。</li>
+    <li>关掉开关。</li>
+    <li>把齿条拨到正中间，两个前轮摆正。</li>
+    <li>这时再把小齿轮套上，和齿条咬合。</li>
+  </ol>
+  <div class="gate">
+    <strong>检查点：装上齿轮后，前轮还朝前吗</strong>
+    <p class="go">看见了：齿轮咬住齿条，前轮仍然朝前。可以架空试程序。</p>
+    <p class="back">没看见：装齿轮时齿条被推动了。关掉开关，取下齿轮，从「打开开关，等舵机转到 90 度」再做一遍。</p>
+  </div>
+
+  <h2 id="blocks">4. 按图搭积木</h2>
+  <p>左边点「变量」，新建 <code>stopped</code>。下面每一组单独放在工作区，不要叠成一长串。橙色积木在 SuperBitV2 里。</p>
+
+  <h3>开机：前轮回正</h3>
+  <div class="blocks">
+    <div class="blk hat basic">当开机时</div>
+    <div class="blk var">将 <span class="pill">stopped</span> 设为 <span class="bool">false</span></div>
+    <div class="blk motor">舵机(180) <span class="pill">S1</span> 角度 <span class="pill">90</span></div>
+  </div>
+  <p>开机先记住「还没停」，再让舵机转到中间。90 度就是齿条的正中间。</p>
+
+  <h3>向左倾斜：前轮左转</h3>
+  <div class="blocks">
+    <div class="blk hat input">当 向左倾斜</div>
+    <div class="blk logic">如果 <span class="pill">stopped</span> = <span class="bool">false</span></div>
+    <div class="nest">
+      <div class="blocks">
+        <div class="blk motor">舵机(180) <span class="pill">S1</span> 角度 <span class="pill">60</span></div>
+        <div class="blk motor">直流电机 <span class="pill">M1</span> 速度(-255~255) <span class="pill">160</span></div>
+        <div class="blk motor">直流电机 <span class="pill">M3</span> 速度(-255~255) <span class="pill">160</span></div>
+      </div>
+    </div>
+  </div>
+  <p>「如果」要包住里面三块橙色积木。60 度比 90 度小，齿条滑向一边，前轮左转。两个后轮都写 160，速度一样，转弯不靠左右轮速度差。</p>
+
+  <h3>向右倾斜：前轮右转</h3>
+  <div class="blocks">
+    <div class="blk hat input">当 向右倾斜</div>
+    <div class="blk logic">如果 <span class="pill">stopped</span> = <span class="bool">false</span></div>
+    <div class="nest">
+      <div class="blocks">
+        <div class="blk motor">舵机(180) <span class="pill">S1</span> 角度 <span class="pill">120</span></div>
+        <div class="blk motor">直流电机 <span class="pill">M1</span> 速度(-255~255) <span class="pill">160</span></div>
+        <div class="blk motor">直流电机 <span class="pill">M3</span> 速度(-255~255) <span class="pill">160</span></div>
+      </div>
+    </div>
+  </div>
+  <p>120 度比 90 度大，齿条滑向另一边。60 和 120 都只离开中间 30 度，先少转一点，免得齿条顶到头。</p>
+
+  <h3>屏幕朝上：回正并前进</h3>
+  <div class="blocks">
+    <div class="blk hat input">当 屏幕朝上</div>
+    <div class="blk logic">如果 <span class="pill">stopped</span> = <span class="bool">false</span></div>
+    <div class="nest">
+      <div class="blocks">
+        <div class="blk motor">舵机(180) <span class="pill">S1</span> 角度 <span class="pill">90</span></div>
+        <div class="blk motor">直流电机 <span class="pill">M1</span> 速度(-255~255) <span class="pill">160</span></div>
+        <div class="blk motor">直流电机 <span class="pill">M3</span> 速度(-255~255) <span class="pill">160</span></div>
+      </div>
+    </div>
+  </div>
+  <p>板子放平，舵机回到 90 度，齿条回到中间，车继续往前走。</p>
+
+  <h3>按钮 B：停下并回正</h3>
+  <div class="blocks">
+    <div class="blk hat input">当按钮 <span class="pill">B</span> 被按下时</div>
+    <div class="blk var">将 <span class="pill">stopped</span> 设为 <span class="bool">true</span></div>
+    <div class="blk motor">直流电机 <span class="pill">M1</span> 速度(-255~255) <span class="pill">0</span></div>
+    <div class="blk motor">直流电机 <span class="pill">M3</span> 速度(-255~255) <span class="pill">0</span></div>
+    <div class="blk motor">舵机(180) <span class="pill">S1</span> 角度 <span class="pill">90</span></div>
+    <div class="blk basic">显示图标 <span class="pill">叉</span></div>
+  </div>
+  <p>按 B 以后，<code>stopped</code> 变成 true。再歪板子，「如果」不成立，车不会又跑起来。舵机回到 90 度，前轮也回正。</p>
+
+  <h3>按钮 A：从头再跑</h3>
+  <div class="blocks">
+    <div class="blk hat input">当按钮 <span class="pill">A</span> 被按下时</div>
+    <div class="blk basic">重置</div>
+  </div>
+  <p>「重置」在「高级」里的「控制」。按 A 以后，程序重新从开机开始，<code>stopped</code> 回到 false。</p>
+
+  <ol class="steps">
+    <li>点左下角「下载」，把文件拖进 MICROBIT 磁盘，等灯闪完。</li>
+    <li>如果还没对中，回到第 3 步：先让舵机转到 90 度，再装齿轮。</li>
+  </ol>
+
+  <h2 id="test">5. 先架空，再放到地上</h2>
+  <ol class="steps">
+    <li>车拿在手里，轮子离开桌面。打开开关。</li>
+    <li>板子放平。前轮应该朝前。</li>
+    <li>向左歪。前轮向左，两个后轮向前转。</li>
+    <li>向右歪。前轮向右，两个后轮仍向前转。</li>
+    <li>再放平。前轮回到朝前。</li>
+    <li>按右边的 B。后轮停，前轮回正，点阵是叉。</li>
+    <li>按左边的 A。再放平、向左歪，车还能按上面的样子动。</li>
+    <li>方向都对了，再把车放到地上。地上先慢慢歪，看车往哪边拐。</li>
+  </ol>
+  <div class="box warn"><strong>转反了就对调两个数</strong>向左歪时车往右拐，把向左倾斜里的 60 改成 120，把向右倾斜里的 120 改成 60。齿条已经顶到头、齿轮还在使劲，就把 60 改大一点，120 改小一点。</div>
+  <div class="gate">
+    <strong>检查点：前轮会跟着歪，B 能停、A 能重来吗</strong>
+    <p class="go">看见了：向左歪前轮向左，向右歪前轮向右，放平回正。按 B，后轮停，前轮回正，点阵是叉。按 A，又能再试。这一课完成了。</p>
+    <p class="back">没看见：前轮不动，看舵机是不是插在 S1，橙色线是不是对着黄针，齿轮是不是咬住齿条。后轮不转，看 M1、M3 和黑线方向。按 B 不停，看「如果」是不是包住了三块橙色积木，stopped 是不是写成了 true。</p>
+  </div>
+
+  <div class="lesson-bar">
+    <a class="card ghost" href="index.html">课程首页</a>
+  </div>
+  <div class="box tip car-sim"><strong>在小飞车模拟器里再试一次</strong>打开 <a href="../car/index.html?lang=zh-cn&car=new#home">小飞车模拟器</a>，给新项目起个名字，点「创建」，加上 SuperBitV2，再按第 4 步的图搭一遍。右边能看见舵机转到的角度。齿条和前轮，还是看真车。</div>
+</main>
+<script src="../公共/checklist.js"></script>
+</body>
+</html>
