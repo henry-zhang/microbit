@@ -1,0 +1,1 @@
+{"Bitmap.blitRow":"从纹理缩放并复制一行像素。","Bitmap.drawIcon":"用给定颜色绘制图标（单色图像）","Bitmap.drawLine":"画一条线\n\n画一条线","Bitmap.drawRect":"绘制一个空矩形\n\n绘制一个空矩形","Bitmap.fillRect":"填充矩形\n\n填充矩形","Bitmap.getPixel":"获取像素颜色\n\n获取像素颜色","Bitmap.rotated":"返回顺时针旋转-90、0、90、180、270度的图像","Bitmap.setPixel":"设置像素颜色\n\n设置像素颜色","bitmaps.doubledIcon":"图标大小的两倍","helpers.imageRotated":"返回顺时针旋转90度，180度，270度的图像"}

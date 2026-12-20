@@ -1,0 +1,1 @@
+{"DetectedSound.Loud|block":"大声","DetectedSound.Quiet|block":"安静","SoundThreshold.Loud|block":"大声","SoundThreshold.Quiet|block":"安静","input.onSound|block":"%sound 声音","input.setSoundThreshold|block":"将 %sound 声音阈值设为 %value","input.soundLevel|block":"声音响度","input|block":"输入","{id:category}Input":"输入","{id:group}micro:bit (V2)":"micro:bit (V2)"}

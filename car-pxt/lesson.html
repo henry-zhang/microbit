@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小飞车 · MakeCode</title>
+<link rel="icon" href="/microbit/car/favicon.ico">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; font: 16px/1.4 sans-serif; }
+  nav {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 8px 12px; background: #1e6bb8; color: #fff;
+  }
+  nav strong { margin-right: 8px; }
+  nav button, #projects button {
+    border: 0; border-radius: 6px; padding: 8px 12px;
+    background: #fff; color: #1e6bb8; font: inherit; cursor: pointer;
+  }
+  iframe { flex: 1; width: 100%; border: 0; }
+  #projects {
+    display: none; flex: 1; overflow: auto; padding: 16px 18px 28px;
+    background: #f4f7fb; color: #243249;
+  }
+  #projects.open { display: block; }
+  #projects h1 { margin: 0 0 6px; font-size: 22px; }
+  #projects p { margin: 0 0 14px; }
+  #projects ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  #projects li button {
+    width: 100%; text-align: left; background: #fff; color: #243249;
+    border: 1px solid #d5deea; padding: 10px 12px;
+  }
+  #projects .meta { display: block; color: #5b6b80; font-size: 14px; margin-top: 2px; }
+  body.listing iframe { display: none; }
+</style>
+<nav aria-label="编程入口">
+  <strong>小飞车</strong>
+  <button type="button" data-go="home">首页</button>
+  <button type="button" data-go="new">新建</button>
+  <button type="button" data-go="import">导入</button>
+  <button type="button" data-go="projects">我的项目</button>
+</nav>
+<section id="projects" hidden>
+  <h1>我的项目</h1>
+  <p>本课程的程序都在这里。点一项就会装上，不用自己选文件。</p>
+  <ol id="project-list"></ol>
+  <p><button type="button" id="saved-projects">查看已保存的项目</button></p>
+</section>
+<iframe title="小飞车 MakeCode"></iframe>
+<script type="module">
+  const frame = document.querySelector("iframe");
+  const origin = "http://localhost:3232";
+  const home = origin + "/index.html?lang=zh-cn#home";
+  const projects = document.querySelector("#projects");
+  const list = document.querySelector("#project-list");
+  const catalog = await fetch("course-projects.json").then((res) => {
+    if (!res.ok) throw Error("课程项目列表加载失败");
+    return res.json();
+  });
+  const byFile = new Map(catalog.map((item) => [item.file, item]));
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("hex");
+  const name = requested && byFile.has(requested)
+    ? requested
+    : location.search === "?motor" ? "microbit-驱动电机.hex" : "小飞车避障.hex";
+
+  const showProjects = () => {
+    document.body.classList.add("listing");
+    projects.hidden = false;
+    projects.classList.add("open");
+  };
+  const hideProjects = () => {
+    document.body.classList.remove("listing");
+    projects.hidden = true;
+    projects.classList.remove("open");
+  };
+
+  for (const item of catalog) {
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.hex = item.file;
+    button.innerHTML = `${item.lesson} ${item.title}<span class="meta">${item.file} · ${item.sizeLabel}</span>`;
+    li.append(button);
+    list.append(li);
+  }
+
+  document.querySelector("nav").addEventListener("click", (ev) => {
+    const action = ev.target.dataset.go;
+    if (!action) return;
+    if (action === "projects") {
+      showProjects();
+      return;
+    }
+    const start = action === "new" || action === "import" ? "&car=" + action : "";
+    location.href = home.replace("#home", start + "#home");
+  });
+  list.addEventListener("click", (ev) => {
+    const file = ev.target.closest("button")?.dataset.hex;
+    if (!file) return;
+    location.href = "lesson.html?hex=" + encodeURIComponent(file);
+  });
+  document.querySelector("#saved-projects").onclick = () => {
+    location.href = home;
+  };
+
+  if (params.get("view") === "projects") showProjects();
+
+  const res = await fetch(name);
+  if (!res.ok) throw Error("课程加载失败");
+  const hex = await res.text();
+  let imported = false;
+
+  window.addEventListener("message", ({source, origin: from, data}) => {
+    if (source !== frame.contentWindow || from !== origin || !data) return;
+    if (data.type === "pxthost" && ["workspacesync", "workspacereset"].includes(data.action)) {
+      source.postMessage({...data, projects: [], controllerId: "car-prototype"}, origin);
+    }
+    if (data.action === "workspaceloaded" && !imported) {
+      imported = true;
+      source.postMessage({type:"importfile", filename:name, parts:[hex]}, origin);
+    }
+  });
+
+  frame.src = origin + "/index.html?lang=zh-cn&controller=1#editor";
+</script>
+</html>

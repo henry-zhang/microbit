@@ -1,0 +1,1 @@
+{"input":"来自传感器的事件和数据","input.onSound":"注册检测到声音时运行的事件","input.setSoundThreshold":"设置声音类型的阈值。","input.soundLevel":"读取经由麦克风发出的声音的响度，范围从 0（无声）到 255（大声）"}

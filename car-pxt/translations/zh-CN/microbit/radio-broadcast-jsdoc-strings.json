@@ -1,0 +1,1 @@
+{"radio":"使用无线数据包传输数据","radio.onReceivedMessage":"注册代码来为特定消息运行","radio.onReceivedMessage|param|msg":"@param handler ","radio.sendMessage":"通过无线电广播消息"}

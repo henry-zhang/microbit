@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+car-pxt/node_modules/
+
+# Secrets: SSH, CloudBase and WeChat credentials live only in local .env files and key files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+private.*.key
+id_rsa*
+id_ed25519*
+
+# Local tooling
+.DS_Store
+*.log
+.cursor/
+.codex/

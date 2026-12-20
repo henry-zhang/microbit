@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "node prepare.mjs && pxt serve --just --no-browser --noSerial",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "pxt": "0.5.1",
+    "pxt-microbit": "9.1.3"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

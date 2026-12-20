@@ -1,0 +1,40 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  const page = await browser.newPage();
+  page.on("pageerror", e => console.error(e.message.slice(0,120)));
+  page.on("response", r => { if (r.status() >= 400) console.error(r.status(), new URL(r.url()).pathname.slice(0,100)); });
+  await page.goto(`${process.argv[2] || "http://127.0.0.1:3242"}/microbit/car/lesson.html`);
+  const sim = page.frameLocator("iframe").frameLocator("iframe[src*='simulator']").first();
+  const speeds = sim.locator("#car figure output");
+  await sim.locator("#car figure:last-child output:text-is('100')").waitFor({timeout:45000});
+  assert.deepEqual(await speeds.allTextContents(), ["100","100"]);
+  await sim.locator("[data-part=ultrasonic]").fill("9");
+  await sim.locator("#car figure:last-child output:text-is('0')").waitFor({timeout:5000});
+  assert.deepEqual(await speeds.allTextContents(), ["100","0"]);
+  console.log("Avoidance passed");
+  const editor = page.frames()[1];
+  await editor.getByTitle("停止模拟器").first().click({timeout:4000});
+  await page.waitForTimeout(500);
+  const marks = sim.locator("#car i");
+  const snapshot = () => marks.evaluateAll(nodes => nodes.map(node => node.style.backgroundPositionY));
+  const stopped = await snapshot();
+  await page.waitForTimeout(400);
+  assert.deepEqual(await snapshot(), stopped);
+  console.log("Stop passed");
+  const download = page.waitForEvent("download", {timeout:30000});
+  await editor.locator('[aria-label="Download as File"],[title="Download as File"]').first().evaluate(el => el.click());
+  const file = await download;
+  assert.match(file.suggestedFilename(), /\.hex$/);
+  assert.equal(await file.failure(), null);
+  console.log("HEX passed");
+  await page.goto(`${process.argv[2] || "http://127.0.0.1:3242"}/microbit/car/lesson.html?motor`);
+  await sim.locator('#car figure:first-of-type output:text-is("255")').waitFor({timeout:45000});
+  await sim.locator('#car figure:first-of-type output:text-is("-255")').waitFor({timeout:6000});
+  assert.deepEqual(await speeds.allTextContents(), ["-255","0"]);
+  assert.equal(await sim.locator("[data-part=ultrasonic]").count(), 0);
+  console.log("Motor passed");
+} finally {
+  await browser.close();
+}

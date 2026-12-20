@@ -1,0 +1,1 @@
+{"radio.onReceivedMessage|block":"当无线收到 $msg","radio.onReceivedMessage|param|msg|label":"消息","radio.sendMessage|block":"无线发送 $msg","radio.sendMessage|param|msg|label":"消息","radio|block":"无线","{id:category}Radio":"无线","{id:group}Broadcast":"广播"}
