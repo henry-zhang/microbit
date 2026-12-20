@@ -52,16 +52,6 @@
   const home = origin + "/index.html?lang=zh-cn#home";
   const projects = document.querySelector("#projects");
   const list = document.querySelector("#project-list");
-  const catalog = await fetch("course-projects.json").then((res) => {
-    if (!res.ok) throw Error("课程项目列表加载失败");
-    return res.json();
-  });
-  const byFile = new Map(catalog.map((item) => [item.file, item]));
-  const params = new URLSearchParams(location.search);
-  const requested = params.get("hex");
-  const name = requested && byFile.has(requested)
-    ? requested
-    : location.search === "?motor" ? "microbit-驱动电机.hex" : "小飞车避障.hex";
 
   const showProjects = () => {
     document.body.classList.add("listing");
@@ -74,6 +64,33 @@
     projects.classList.remove("open");
   };
 
+  // Wire the nav before any await so taps during a slow load still work.
+  document.querySelector("nav").addEventListener("click", (ev) => {
+    const action = ev.target.dataset.go;
+    if (!action) return;
+    if (action === "projects") {
+      showProjects();
+      return;
+    }
+    if (action === "home") {
+      location.href = "../";
+      return;
+    }
+    const start = action === "new" || action === "import" ? "&car=" + action : "";
+    location.href = home.replace("#home", start + "#home");
+  });
+
+  const catalog = await fetch("course-projects.json").then((res) => {
+    if (!res.ok) throw Error("课程项目列表加载失败");
+    return res.json();
+  });
+  const byFile = new Map(catalog.map((item) => [item.file, item]));
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("hex");
+  const name = requested && byFile.has(requested)
+    ? requested
+    : location.search === "?motor" ? "microbit-驱动电机.hex" : "小飞车避障.hex";
+
   for (const item of catalog) {
     const li = document.createElement("li");
     const button = document.createElement("button");
@@ -84,16 +101,6 @@
     list.append(li);
   }
 
-  document.querySelector("nav").addEventListener("click", (ev) => {
-    const action = ev.target.dataset.go;
-    if (!action) return;
-    if (action === "projects") {
-      showProjects();
-      return;
-    }
-    const start = action === "new" || action === "import" ? "&car=" + action : "";
-    location.href = home.replace("#home", start + "#home");
-  });
   list.addEventListener("click", (ev) => {
     const file = ev.target.closest("button")?.dataset.hex;
     if (!file) return;

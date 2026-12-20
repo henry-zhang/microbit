@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url";
 // Local preview of node_modules/course-build that answers /api/gh/ like nginx-api-gh.conf does on juanjin.icu.
 const root = fileURLToPath(new URL("./node_modules/course-build", import.meta.url));
 const port = Number(process.argv[2] || 3242);
+// Course pages under /microbit/: deploy/portal/microbit in juanjin.icu, the repo root in henry-zhang/microbit.
+const course = [new URL("../deploy/portal/microbit/", import.meta.url), new URL("../", import.meta.url)]
+  .map((url) => fileURLToPath(url)).find((dir) => existsSync(join(dir, "index.html")));
 const types = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml", ".png": "image/png",
@@ -27,6 +30,7 @@ createServer((req, res) => {
     return;
   }
   let file = path.startsWith("/api/gh/") ? join(root, "microbit/car", path, "index.json") : join(root, path);
+  if (course && path.startsWith("/microbit/") && !path.startsWith("/microbit/car/")) file = join(course, path.slice("/microbit/".length));
   if (existsSync(file) && statSync(file).isDirectory()) {
     if (!path.endsWith("/")) {
       res.writeHead(301, { Location: path + "/" }).end();
